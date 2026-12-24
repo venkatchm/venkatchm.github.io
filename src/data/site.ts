@@ -11,7 +11,7 @@ export const site = {
   description:
     'Venkat builds iOS apps and software that reasons: agents, retrieval and on-device models.',
   accent: '#0F6E6E',
-  headshot: { src: null, label: 'Photo', alt: 'Venkat' } as Picture,
+  headshot: { src: 'images/headshot.jpg', label: 'Photo', alt: 'Venkat' } as Picture,
 };
 
 export const links = {
@@ -36,7 +36,7 @@ export const now = {
 
 export const apps = {
   heading: "Apps in people's pockets",
-  lede: '11 years of iOS, for clients around the globe and a few indie apps of my own. Here are three.',
+  lede: '11 years of iOS, for clients around the globe and a few indie apps of my own. Here are four.',
   items: [
     {
       category: 'Indie app',
@@ -50,20 +50,28 @@ export const apps = {
       screen: { src: null, label: 'Funnel icon' } as Picture,
     },
     {
-      category: '[Category]',
-      name: '[App name 2]',
-      body: ['[One or two lines on what it does and the hard part you solved.]'],
-      meta: '[Users] · [Your role] · [Years]',
+      category: 'Finance',
+      name: 'Experian',
+      body: ["Experian's consumer app: free credit reports and FICO Scores, credit monitoring, and card and loan offers matched to your profile."],
+      meta: '[Your role] · [Years]',
       link: null as string | null, // [App Store URL]
-      screen: { src: null, label: 'App 2 screen' } as Picture,
+      screen: { src: null, label: 'Experian screen' } as Picture,
     },
     {
-      category: '[Category]',
-      name: '[App name 3]',
-      body: ['[One or two lines on what it does and the hard part you solved.]'],
-      meta: '[Users] · [Your role] · [Years]',
+      category: 'Finance · India',
+      name: 'Fi Money',
+      body: ['A digital savings account in an app: track your spending, pay over UPI, invest in mutual funds, and set rules that save for you.'],
+      meta: '[Your role] · [Years]',
       link: null as string | null, // [App Store URL]
-      screen: { src: null, label: 'App 3 screen' } as Picture,
+      screen: { src: null, label: 'Fi Money screen' } as Picture,
+    },
+    {
+      category: 'Parenting',
+      name: 'EveryParent',
+      body: ['Age-by-age parenting tips, local resources and family activities for parents in Palm Beach County, Florida.'],
+      meta: '[Your role] · [Years]',
+      link: null as string | null, // [App Store URL]
+      screen: { src: null, label: 'EveryParent screen' } as Picture,
     },
   ],
 };

@@ -94,7 +94,7 @@ img { display: block; max-width: 100%; }
 
 /* Pinned-device scrollytelling (apps + AI) */
 .apps { max-width: 1160px; margin: 0 auto; padding: 120px 24px 0; display: flex; flex-direction: column; gap: 40px; }
-.apps-panel { background: var(--panel); border-radius: 40px; padding: 0 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 72px; timeline-scope: --a1, --a2, --a3; }
+.apps-panel { background: var(--panel); border-radius: 40px; padding: 0 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 72px; }
 .stick { position: sticky; top: 0; height: min(100vh, 860px); display: flex; align-items: center; justify-content: center; }
 .apps .stick { flex: 0 0 300px; }
 .phone { width: 280px; aspect-ratio: 9 / 19.5; background: #121212; border-radius: 50px; padding: 11px; position: relative; box-shadow: 0 40px 80px rgba(20,24,20,.22), inset 0 0 0 2px var(--phone-ring); }
@@ -145,9 +145,11 @@ img { display: block; max-width: 100%; }
   .l5 { animation-range: entry 92% cover 55%; }
   .sw { animation: out linear both; animation-range: exit 15% exit 65%; }
   .a1 { animation-timeline: --a1; } .a2 { animation-timeline: --a2; }
+  .a3 { animation-timeline: --a3; } .a4 { animation-timeline: --a4; } .a5 { animation-timeline: --a5; }
   .b1 { animation-timeline: --b1; } .b2 { animation-timeline: --b2; }
 }
 .tl-a1 { view-timeline-name: --a1; } .tl-a2 { view-timeline-name: --a2; } .tl-a3 { view-timeline-name: --a3; }
+.tl-a4 { view-timeline-name: --a4; } .tl-a5 { view-timeline-name: --a5; }
 .tl-b1 { view-timeline-name: --b1; } .tl-b2 { view-timeline-name: --b2; } .tl-b3 { view-timeline-name: --b3; }
 @media (prefers-reduced-motion: reduce) {
   .car { transition: none !important; }

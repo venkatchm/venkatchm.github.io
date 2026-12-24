@@ -2,7 +2,8 @@
 // One pinned phone; app screens slide up out of it as each step scrolls past.
 import Picture from './Picture.astro';
 import { apps } from '../data/site';
-const [a1, a2, a3] = apps.items;
+const n = apps.items.length;
+const scope = apps.items.map((_, i) => `--a${i + 1}`).join(', ');
 const total = String(apps.items.length).padStart(2, '0');
 ---
 <section id="apps" class="apps">
@@ -10,13 +11,14 @@ const total = String(apps.items.length).padStart(2, '0');
     <h2>{apps.heading}</h2>
     <p>{apps.lede}</p>
   </div>
-  <div class="apps-panel">
+  <div class="apps-panel" style={`timeline-scope: ${scope}`}>
     <div class="stick">
       <div class="phone rise">
         <div class="phone-screen">
-          <div class="layer"><Picture pic={a3.screen} contain /></div>
-          <div class="layer sw a2"><Picture pic={a2.screen} contain /></div>
-          <div class="layer sw a1"><Picture pic={a1.screen} contain /></div>
+          {[...apps.items].reverse().map((app, r) => {
+            const i = n - 1 - r;
+            return <div class:list={['layer', { [`sw a${i + 1}`]: i < n - 1 }]}><Picture pic={app.screen} contain /></div>;
+          })}
         </div>
         <div class="phone-cam" aria-hidden="true"></div>
       </div>

@@ -30,9 +30,8 @@ Needs Node 22 or newer.
 
 Anything in `[square brackets]` is a placeholder, and grey boxes are photo slots.
 
-- Headshot (`site.headshot`)
-- Apps 2 and 3: name, category, description, users/role/years, App Store link, screenshots
-- Funnel icon
+- App screens for Funnel, Experian, Fi Money and EveryParent
+- Your role, years and App Store link for each app
 - Screens for ifp-nano and CreditAssistant, and links for all three AI projects
 - Off the keyboard photos: racing, Umling La, a bird, a temple/cave/old script
 - X and email (`links` in `site.ts`)
