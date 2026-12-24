@@ -201,13 +201,13 @@ img { display: block; max-width: 100%; }
 }
 
 /* Off the keyboard: clickable carousel */
-.life { max-width: 1320px; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 32px; }
+.life { max-width: 1320px; margin: 0 auto; padding: 24px 24px 0; overflow-x: clip; display: flex; flex-direction: column; gap: 32px; }
 .life .sec-head { max-width: 760px; }
 .carrow { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-.stage { min-width: 0; width: 100%; position: relative; aspect-ratio: 2 / 1;
+.stage { min-width: 0; width: 100%; position: relative; aspect-ratio: 2.3 / 1; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-.car { position: absolute; top: 2%; left: 50%; width: 58%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 24px; background: transparent; overflow: hidden; box-shadow: 0 14px 30px var(--shadow); transition: transform .5s ease, opacity .5s ease; transform: translateX(-50%) scale(.6); opacity: 0; z-index: 1; cursor: default; }
+.car { position: absolute; top: 3%; left: 50%; width: 52%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 24px; background: transparent; overflow: hidden; box-shadow: 0 14px 30px var(--shadow); transition: transform .5s ease, opacity .5s ease; transform: translateX(-50%) scale(.6); opacity: 0; z-index: 1; cursor: default; }
 .car[data-pos="c"] { transform: translateX(-50%) scale(1); opacity: 1; z-index: 3; }
 .car[data-pos="l"] { transform: translateX(calc(-50% - 88%)) scale(.74); opacity: .55; z-index: 2; cursor: pointer; }
 .car[data-pos="r"] { transform: translateX(calc(-50% + 88%)) scale(.74); opacity: .55; z-index: 2; cursor: pointer; }
