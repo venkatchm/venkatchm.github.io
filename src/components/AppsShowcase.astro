@@ -8,13 +8,14 @@ const n = apps.items.length;
 const pad = (k: number) => String(k).padStart(2, '0');
 ---
 <section id="apps" class="apps">
-  <div class="sec-head fade">
-    <h2>{apps.heading}</h2>
-    <p>{apps.lede}</p>
-  </div>
   <div class="apps-panel">
     <div class="scrolly" data-scrolly data-n={n} style={`--n: ${n}`}>
       <div class="scrolly-pin">
+        <div class="sec-head">
+          <h2>{apps.heading}</h2>
+          <p>{apps.lede}</p>
+        </div>
+        <div class="scrolly-row">
         <div class="scrolly-device">
           <Phone class="rise">
             {apps.items.map((app, i) => (
@@ -38,6 +39,7 @@ const pad = (k: number) => String(k).padStart(2, '0');
           <div class="scrolly-dots" aria-hidden="true">
             {apps.items.map((_, i) => <span data-i={i} data-on={i === 0 ? '' : undefined}></span>)}
           </div>
+        </div>
         </div>
       </div>
     </div>

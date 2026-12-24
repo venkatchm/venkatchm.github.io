@@ -21,12 +21,13 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
 ---
 <section id="ai" class="ai">
   <div class="wrap">
-    <div class="sec-head fade">
-      <h2>{ai.heading}</h2>
-      <p>{ai.lede}</p>
-    </div>
     <div class="scrolly" data-scrolly data-n={n} style={`--n: ${n}`}>
       <div class="scrolly-pin">
+        <div class="sec-head">
+          <h2>{ai.heading}</h2>
+          <p>{ai.lede}</p>
+        </div>
+        <div class="scrolly-row">
         <div class="scrolly-device wide">
           <div class="laptop lid">
             {ai.items.map((item, i) => (
@@ -59,6 +60,7 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
           <div class="scrolly-dots" aria-hidden="true">
             {ai.items.map((_, i) => <span data-i={i} data-on={i === 0 ? '' : undefined}></span>)}
           </div>
+        </div>
         </div>
       </div>
     </div>

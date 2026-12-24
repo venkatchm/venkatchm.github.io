@@ -115,13 +115,15 @@ img { display: block; max-width: 100%; }
 
 /* Pinned showcases (apps + AI): the device and the text sit side by side and
    stay pinned while you scroll; each step swaps the screen and the text together. */
-.apps { padding: 120px 0 0; display: flex; flex-direction: column; gap: 40px; }
-.apps .sec-head { padding: 0 24px; }
+.apps { margin-top: 120px; }
 /* Full-width band, like the AI section, so the colour runs edge to edge. */
 .apps-panel { background: var(--panel); padding: 0 24px; }
 
 .scrolly { position: relative; }
-.scrolly-pin { max-width: 1112px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 48px 80px; padding: 80px 0; }
+.scrolly-pin { max-width: 1112px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; padding: 96px 0 80px; }
+.scrolly-pin > .sec-head { max-width: none; }
+.apps .scrolly-pin > .sec-head { max-width: 820px; }
+.scrolly-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 48px 80px; }
 .scrolly-device { display: none; flex: 0 0 auto; }
 .scrolly-device.wide { flex: 1 1 520px; max-width: 600px; flex-direction: column; align-items: center; }
 .scrolly-text { flex: 0 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 72px; }
@@ -133,7 +135,10 @@ img { display: block; max-width: 100%; }
 /* With JavaScript on a wide screen: pin it and step through. */
 @media (min-width: 821px) {
   .js .scrolly { height: calc(var(--n) * 65vh + 100vh); }
-  .js .scrolly-pin { position: sticky; top: 0; height: 100vh; padding: 0; flex-wrap: nowrap; }
+  .js .scrolly-pin { position: sticky; top: 0; height: 100vh; padding: 0; justify-content: center; gap: clamp(20px, 4vh, 40px); }
+  .js .scrolly-row { flex-wrap: nowrap; }
+  .js .scrolly-pin .phone { width: min(280px, calc((100vh - 260px) * 9 / 19.5 + 18px)); }
+  .js .scrolly-pin .laptop { max-height: calc(100vh - 300px); }
   .js .scrolly-device { display: flex; }
   .js .scrolly-text { display: grid; gap: 0; align-items: center; }
   .js .scrolly-text > .step { grid-area: 1 / 1; }
@@ -171,7 +176,7 @@ img { display: block; max-width: 100%; }
 .layer { position: absolute; inset: 0; }
 .phone .ph { background: #2F3438; color: #C9CDD2; }
 
-.ai { margin-top: 120px; background: var(--ai-bg); border-block: 1px solid var(--ai-edge); color: #F2F3F5; padding: 120px 24px 96px; }
+.ai { background: var(--ai-bg); border-block: 1px solid var(--ai-edge); color: #F2F3F5; padding: 0 24px 96px; }
 .ai .wrap { max-width: 1112px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
 .ai .sec-head p, .ai .step p { color: #B5BAC2; }
 .ai .step .k, .ai .step .go { color: #7FD6C8; }
