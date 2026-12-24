@@ -56,7 +56,7 @@ export const talks = {
       date: '[Date]',
       blurb: 'From a plane lost in the Atlantic to spam filters and few-shot prompting: how evidence should update what you believe.',
       photo: { src: 'images/talk-bayes.jpg', label: 'Title slide', alt: 'Title slide: Bayesian Reasoning, How to be less wrong' } as Picture | null,
-      links: [{ text: 'View slides', href: 'https://github.com/venkatchm/talks' }],
+      links: [{ text: 'View slides', href: 'https://github.com/venkatchm/talks/blob/main/bayesian-reasoning/bayesian-reasoning.pdf' }],
     },
     {
       title: 'SwiftUI',
