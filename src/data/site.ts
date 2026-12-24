@@ -38,6 +38,27 @@ export const introShort = [
   '<mark class="hl">I\'m a <strong>Claude Certified Architect – Foundations</strong>, and my focus is building AI-powered software that\'s reliable.</mark>',
 ];
 
+// Talks Venkat has given. Decks get added as he sends them.
+export const talks = {
+  heading: 'Talks',
+  items: [
+    {
+      title: '[Talk title]',
+      event: '[Event]',
+      date: '[Date]',
+      photo: { src: 'images/talk-1.jpg', label: 'Talk photo', alt: 'Venkat speaking to a seated audience, with a slide that says Scan to follow along', screens: ['images/talk-2.jpg'] } as Picture | null,
+      links: [] as { text: string; href: string }[],
+    },
+    {
+      title: 'SwiftUI',
+      event: 'Swift India, Hyderabad',
+      date: '[Date]',
+      photo: null as Picture | null,
+      links: [{ text: 'Demo code', href: 'https://github.com/venkatchm/SwiftIndia-SwiftUI-Talk' }],
+    },
+  ],
+};
+
 // Books Venkat has read. Covers from Open Library, saved in the repo.
 export const books = {
   heading: "Books I've read",

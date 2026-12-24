@@ -6,7 +6,8 @@ import Footer from '../components/Footer.astro';
 import AppsShowcase from '../components/AppsShowcase.astro';
 import AIShowcase from '../components/AIShowcase.astro';
 import OffTheKeyboard from '../components/OffTheKeyboard.astro';
-import { intro, introShort, now, skills, books } from '../data/site';
+import { intro, introShort, now, skills, books, talks } from '../data/site';
+import Picture from '../components/Picture.astro';
 import { url } from '../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -65,6 +66,23 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
   <OffTheKeyboard />
 
   <div class="col">
+    <section id="talks" class="talks">
+      <div class="sec-head"><h2>{talks.heading}</h2></div>
+      <ul class="talk-list">
+        {talks.items.map((t) => (
+          <li>
+            {t.photo
+              ? <div class="talk-photo"><Picture pic={t.photo} /></div>
+              : <div class="talk-photo type" aria-hidden="true"><span>{t.title}</span></div>}
+            <div class="talk-body">
+              <span class="k">{t.event} · {t.date}</span>
+              <h3>{t.title}</h3>
+              {t.links.length > 0 && <div class="go-row">{t.links.map((l) => <a class="go" href={l.href}>{l.text} →</a>)}</div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
     <section id="books" class="books">
       <div class="sec-head"><h2>{books.heading}</h2></div>
       <ul class="book-grid">
