@@ -37,7 +37,7 @@ Anything in `[square brackets]` is a placeholder, and grey boxes are photo slots
 - X and email (`links` in `site.ts`)
 - Quote and who said it
 - "Reading list" link in Start here
-- Newsletter (the form isn't connected to anything yet)
+
 - Writing: all four posts are drafts with no dates or body text
 
 ## Scroll animations

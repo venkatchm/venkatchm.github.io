@@ -1,0 +1,102 @@
+---
+// Case study: Halo ToolRL. Every number here comes from the public write-up,
+// https://huggingface.co/spaces/venkatchm/halo-toolrl-writeup (read 24 Dec 2026).
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { url } from '../../lib/url';
+
+const L = {
+  writeup: 'https://huggingface.co/spaces/venkatchm/halo-toolrl-writeup',
+  model: 'https://huggingface.co/venkatchm/qwen3-4b-toolcall-grpo-v2-ck100',
+  data: 'https://huggingface.co/datasets/venkatchm/halo-toolrl-data',
+  code: 'https://github.com/venkatchm/halo/tree/work',
+};
+
+const results = [
+  ['Headline: mean of non-live and live AST', '82.22', '82.95', '+0.73'],
+  ['BFCL non-live AST', '87.85', '88.25', '+0.40'],
+  ['BFCL live AST', '76.59', '77.65', '+1.06'],
+  ['BFCL irrelevance (non-live)', '89.03', '89.58', '+0.55'],
+  ['BFCL live irrelevance', '80.92', '79.26', '−1.66'],
+  ['BFCL live relevance (16 items)', '87.50', '81.25', '−6.25'],
+];
+const desc = 'Post-training Qwen3-4B for tool calling with LoRA SFT and two rounds of online GRPO: what worked, what got worse, and what it cost.';
+---
+<Base title="Halo ToolRL: a small model that makes fewer wrong tool calls" description={desc}>
+  <div class="col">
+    <Nav />
+    <article class="post case">
+      <span class="eyebrow">Case study · Post-training</span>
+      <h1>A small model that makes fewer wrong tool calls</h1>
+      <div class="m">Halo ToolRL · White Circle Halo Competition, track ft-hf · December 2026</div>
+
+      <div class="case-links">
+        <a href={L.writeup}>Read the full write-up</a>
+        <a href={L.model}>Model</a>
+        <a href={L.data}>Dataset</a>
+        <a href={L.code}>Code and recipes</a>
+      </div>
+
+      <div class="prose">
+        <p>Tool calling is where small models trip most often in an agent. They call the wrong tool, fill the arguments wrongly, or call a tool when none fits. I led our entry to the White Circle Halo Competition, where we took <code>Qwen3-4B-Instruct-2507</code> and post-trained it to make fewer of those mistakes without losing its general ability.</p>
+
+        <h2>The approach</h2>
+        <p>We used Halo 1.3.0 in two stages: LoRA supervised fine-tuning first, then online GRPO against a reward we could check in code. The reward parses each tool call and scores the name and arguments against the right answer, with partial credit, and in the second round it also penalises calling a tool when none fits or not calling one when it should.</p>
+        <p>We measured everything on the official Berkeley Function Calling Leaderboard (BFCL) package, on a 264-row held-out set we built, and on IFEval, GSM8K and an MMLU subset to catch any loss of general ability.</p>
+
+        <h2>The data</h2>
+        <p>All the training data is public and ungated, and none of it came from a paid API. We combined ToolACE, Hermes function-calling v1, xLAM-irrelevance and Glaive function-calling v2, then:</p>
+        <ul>
+          <li>normalised four formats into one, 32,678 rows;</li>
+          <li>removed 8,741 exact duplicates;</li>
+          <li>dropped 992 rows that overlapped with BFCL questions or function signatures, so the benchmark stays clean;</li>
+          <li>split by a hash of the query, so training, validation and held-out never share a question;</li>
+          <li>added 1,087 general prompts answered by the base model itself, to protect general ability;</li>
+          <li>built GRPO pools from prompts the model sometimes gets right, since GRPO learns nothing from prompts it always or never solves.</li>
+        </ul>
+        <p>The dataset, with its configs <code>sft_v2</code>, <code>grpo_hard</code>, <code>grpo_hard2</code> and <code>heldout</code>, is <a href={L.data}>on Hugging Face</a>.</p>
+
+        <h2>Training, including the mistake</h2>
+        <p>Our first SFT run looked good on our own held-out set but lost 4 to 6 points on official BFCL. Reading the failures showed why: 22 of 41 simple misses were the model refusing requests it could have answered. 28% of our rows were "no tool fits" examples, all with the same refusal sentence. We had optimised the metric we built, not the one that counts.</p>
+        <p>The second SFT run cut those rows to 13.8%, varied the refusal wording and added the general slice. That brought BFCL back to the base model's level, but no higher. The gain had to come from reinforcement learning.</p>
+        <p>GRPO round 1 was the first time the model beat the base on BFCL, but it got worse at recognising when no tool fits. Round 2 used a pool built for that problem and penalties for wrong decisions. Its step-100 checkpoint balanced the two, and that is the model we submitted.</p>
+
+        <h2>Results</h2>
+        <p>Official BFCL, base model against the submitted model, mean of three evaluation passes each:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric (%)</th><th>Base</th><th>Submitted</th><th>Change</th></tr></thead>
+            <tbody>
+              {results.map(([m, b, s, c]) => (
+                <tr class:list={{ neg: c.startsWith('−') }}><td>{m}</td><td>{b}</td><td>{s}</td><td>{c}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>On our held-out set, exact matches went from 69.7% to 75.8%, and the model still abstains correctly on all 51 rows where no tool fits. The general suite moved by about a point or less in most cells.</p>
+        <p>These are modest gains, and the write-up says so. The non-live gain is inside the run-to-run noise; the live gain is just outside it. Live irrelevance is worse than the base, and IFEval prompt-level strict dropped 1.85 points, the largest drop we measured.</p>
+
+        <h2>What it cost</h2>
+        <p>About $36.5 of GPU time in total: about $21 on Hugging Face Jobs for the GRPO runs, and $15.5 metered on Modal for data prep, SFT and evaluation, which partner credit covered.</p>
+
+        <h2>Limitations</h2>
+        <ul>
+          <li>The gains are small, and we ran one training seed.</li>
+          <li>It is single-turn only. Multi-turn tool use with real tool execution is the obvious next step.</li>
+          <li>Knowing when no tool fits is a trade-off we didn't solve: live irrelevance is still 1.7 points below the base.</li>
+          <li>The held-out set shares sources with the training data, so it measures learning the task, not transfer. BFCL is the transfer check.</li>
+          <li>Not tested: other base models, long contexts, non-English or safety behaviour.</li>
+        </ul>
+
+        <h2>Reproduce it</h2>
+        <p>The code, configs and one-command evaluation are in the <code>toolrl-project/</code> folder on the <a href={L.code}>work branch of the halo repo</a>. The evaluation runs on one GPU with the public model and data, and needs no token:</p>
+        <pre><code>python toolrl-project/eval/rerun_eval.py --model Qwen/Qwen3-4B-Instruct-2507
+python toolrl-project/eval/rerun_eval.py --model venkatchm/qwen3-4b-toolcall-grpo-v2-ck100</code></pre>
+        <p>The full method, every checkpoint's numbers, per-category results and licences are in <a href={L.writeup}>the write-up</a>.</p>
+      </div>
+      <p><a class="more" href={url('#ai')}>← Back to AI work</a></p>
+    </article>
+    <Footer />
+  </div>
+</Base>

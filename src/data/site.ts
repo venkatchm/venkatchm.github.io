@@ -21,7 +21,7 @@ export const links = {
   x: 'https://x.com/venkatchm' as string | null,
   huggingface: 'https://huggingface.co/venkatchm',
   instagram: 'https://www.instagram.com/venkatachalam_p/',
-  email: null as string | null, // [email address]
+  email: 'venkatchm89@gmail.com' as string | null,
 };
 
 export const intro = [
@@ -111,40 +111,46 @@ export const apps = {
 
 export const ai = {
   heading: "What I'm building with AI",
-  lede: 'Agents, retrieval and on-device models. Each one started as a question I wanted to answer by building.',
+  lede: 'Post-training, agents and simulations. Each one started as a question I wanted to answer by building.',
   items: [
     {
+      category: 'Post-training',
+      name: 'Halo ToolRL',
+      body: 'I post-trained Qwen3-4B for tool calling with LoRA SFT, then two rounds of online GRPO. It makes fewer wrong tool calls on the official BFCL benchmark, and the write-up is honest about where it got worse.',
+      links: [
+        { text: 'Read the case study', href: 'work/halo-toolrl/', internal: true },
+        { text: 'Model', href: 'https://huggingface.co/venkatchm/qwen3-4b-toolcall-grpo-v2-ck100' },
+      ],
+      terminal: [
+        'qwen3-4b-toolcall-grpo-v2-ck100',
+        '→ LoRA SFT, then two rounds of online GRPO',
+        '→ BFCL live AST       76.59 → 77.65',
+        '→ held-out exact      69.7% → 75.8%',
+        '→ about $36.5 of GPU time, all in',
+      ],
+    },
+    {
       category: 'Agents',
-      name: 'orch',
-      body: 'A multi-agent harness that takes a Jira ticket all the way to a pull request.',
-      linkText: 'How I built it →',
-      link: null as string | null, // [link to post or repo]
-    },
-    {
-      category: 'On-device',
-      name: 'ifp-nano',
-      body: 'Pruning a small model so it can follow instructions on the phone itself, with MLX and Core ML.',
-      linkText: 'Read the notes →',
-      link: null as string | null,
-      screen: { src: null, label: 'ifp-nano demo' } as Picture,
-    },
-    {
-      category: 'Retrieval',
       name: 'CreditAssistant',
-      body: 'A GLBA-aware assistant that answers credit questions from the right documents, and only those.',
-      linkText: 'See how it works →',
-      link: null as string | null,
-      screen: { src: null, label: 'CreditAssistant screenshot' } as Picture,
+      body: "A backend that runs a bounded AgenticRAG flow: tool use, retrieval and retries, a fallback when there isn't enough evidence, and a check that every answer is grounded.",
+      links: [{ text: 'See the code', href: 'https://github.com/venkatchm/CreditAssistant' }],
+      terminal: [
+        'question → bounded AgenticRAG flow',
+        '→ use a tool',
+        '→ retrieve the documents',
+        '→ retry if needed',
+        '→ not enough evidence? say so',
+        '→ grounded answer, validated',
+      ],
     },
-  ],
-  // The terminal lines shown in the laptop for orch.
-  terminal: [
-    '$ orch run [TICKET-KEY]',
-    '→ read the ticket from Jira',
-    '→ created a git worktree',
-    '→ Claude Code agent working in tmux',
-    '→ pull request opened for review',
-  ],
+    {
+      category: 'Visual storytelling',
+      name: 'venus-phases-2026',
+      body: 'A Python and Taichi simulation, and an explainer film, of the Venus occultation on 14 Sep 2026, with 74 checks against published values.',
+      links: [{ text: 'See the code', href: 'https://github.com/venkatchm/venus-phases-2026' }],
+      venus: true,
+    },
+  ] as { category: string; name: string; body: string; links: { text: string; href: string; internal?: boolean }[]; terminal?: string[]; venus?: boolean }[],
   chips: [
     { name: 'pi', note: 'a coding agent' },
     { name: 'Alavu', note: 'LLM cost control' },

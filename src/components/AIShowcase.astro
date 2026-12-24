@@ -1,12 +1,23 @@
 ---
 // One pinned laptop with the project text beside it; screen and text switch
 // together as you scroll.
-import Picture from './Picture.astro';
 import { ai } from '../data/site';
-const [, b2, b3] = ai.items;
+import { url } from '../lib/url';
 const n = ai.items.length;
 const pad = (k: number) => String(k).padStart(2, '0');
-const screenFor = (i: number) => (i === 1 ? b2.screen : b3.screen);
+// An original drawing of Venus going from crescent to nearly full.
+const phases = [0.15, 0.35, 0.55, 0.75, 0.92];
+const venus = `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venus in five phases, from a thin crescent to nearly full">
+  <defs>${phases.map((_, i) => `<clipPath id="vp${i}"><circle cx="${80 + i * 120}" cy="190" r="44"/></clipPath>`).join('')}</defs>
+  ${phases.map((f, i) => {
+    const cx = 80 + i * 120;
+    return `<circle cx="${cx}" cy="190" r="44" fill="#2A2C30"/>
+    <g clip-path="url(#vp${i})"><circle cx="${cx}" cy="190" r="44" fill="#F3E3B5"/><circle cx="${cx - 88 * f}" cy="190" r="46" fill="#0B0D10"/></g>`;
+  }).join('')}
+  <text x="320" y="300" text-anchor="middle" fill="#F2F3F5" font-family="JetBrains Mono, monospace" font-size="18">Venus · 14 Sep 2026</text>
+  <text x="320" y="330" text-anchor="middle" fill="#9AE6B4" font-family="JetBrains Mono, monospace" font-size="14">Python + Taichi · 74 checks against published values</text>
+</svg>`;
+const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.href) : l.href);
 ---
 <section id="ai" class="ai">
   <div class="wrap">
@@ -18,12 +29,10 @@ const screenFor = (i: number) => (i === 1 ? b2.screen : b3.screen);
       <div class="scrolly-pin">
         <div class="scrolly-device wide">
           <div class="laptop lid">
-            {ai.items.map((_, i) => (
-              <div class:list={['layer', 'scr', { term: i === 0 }]} data-i={i} data-on={i === 0 ? '' : undefined}>
-                {i === 0
-                  ? ai.terminal.map((line) => <div class="ln">{line}</div>)
-                  : <Picture pic={screenFor(i)} contain />}
-              </div>
+            {ai.items.map((item, i) => (
+              item.terminal
+                ? <div class="layer scr term" data-i={i} data-on={i === 0 ? '' : undefined}>{item.terminal.map((line) => <div class="ln">{line}</div>)}</div>
+                : <div class="layer scr art" data-i={i} data-on={i === 0 ? '' : undefined} set:html={venus} />
             ))}
           </div>
           <div class="laptop-base" aria-hidden="true"></div>
@@ -33,18 +42,18 @@ const screenFor = (i: number) => (i === 1 ? b2.screen : b3.screen);
             <div class="step" data-i={i} data-on={i === 0 ? '' : undefined}>
               <div class="mdevice">
                 <div class="laptop">
-                  {i === 0
-                    ? <div class="layer term on">{ai.terminal.map((line) => <div class="ln">{line}</div>)}</div>
-                    : <div class="layer"><Picture pic={screenFor(i)} contain /></div>}
+                  {item.terminal
+                    ? <div class="layer term on">{item.terminal.map((line) => <div class="ln">{line}</div>)}</div>
+                    : <div class="layer art" set:html={venus} />}
                 </div>
                 <div class="laptop-base" aria-hidden="true"></div>
               </div>
               <span class="k"><span class="mono">{pad(i + 1)} / {pad(n)}</span> · {item.category}</span>
               <h3>{item.name}</h3>
               <p>{item.body}</p>
-              {item.link
-                ? <a class="go" href={item.link}>{item.linkText}</a>
-                : <span class="go">[{item.linkText.replace(' →', '')} link] →</span>}
+              <div class="go-row">
+                {item.links.map((l) => <a class="go" href={href(l)}>{l.text} →</a>)}
+              </div>
             </div>
           ))}
           <div class="scrolly-dots" aria-hidden="true">
