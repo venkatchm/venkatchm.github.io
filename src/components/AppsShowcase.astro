@@ -30,10 +30,10 @@ const pad = (k: number) => String(k).padStart(2, '0');
               <span class="k"><span class="mono">{pad(i + 1)} / {pad(n)}</span> · {app.category}</span>
               <h3>{app.name}</h3>
               {app.body.map((p) => <p>{p}</p>)}
-              <span class="meta">{app.meta}</span>
+              {app.meta && <span class="meta">{app.meta}</span>}
               {app.link
                 ? <a class="go" href={app.link}>See it on the App Store →</a>
-                : !('noStore' in app) && <span class="go accent">[App Store link] →</span>}
+                : null}
             </div>
           ))}
           <div class="scrolly-dots" aria-hidden="true">

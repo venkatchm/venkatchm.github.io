@@ -55,7 +55,7 @@ export const talks = {
     {
       title: 'SwiftUI',
       event: 'Swift India, Hyderabad',
-      date: '[Date]',
+      date: null as string | null,
       photo: null as Picture | null,
       blurb: null as string | null,
       links: [{ text: 'Demo code', href: 'https://github.com/venkatchm/SwiftIndia-SwiftUI-Talk' }],
@@ -115,7 +115,7 @@ export const apps = {
         "Experian's consumer app: free credit reports and FICO Scores, credit monitoring, and card and loan offers matched to your profile.",
         'I built the chatbot feature, EVA, where users can ask questions like "My credit score" or "How to improve my score". I also helped the team migrate from Combine to modern Swift concurrency.',
       ],
-      meta: 'EVA chatbot · Combine to Swift concurrency · [Years]',
+      meta: 'EVA chatbot · Combine to Swift concurrency',
       link: 'https://apps.apple.com/us/app/experian-credit-score-more/id1087101090' as string | null,
       screen: { src: 'images/experian.jpg', label: 'Experian screen', alt: 'Chat with EVA, the Experian Virtual Assistant, showing a credit score' } as Picture,
     },
@@ -126,8 +126,8 @@ export const apps = {
         'A digital savings account in an app: track your spending, pay over UPI, invest in mutual funds, and set rules that save for you.',
         'I was one of the core members who built Fi from the ground up. I mainly redesigned the whole home page, built the entire FIT feature and delivered it in under two weeks, and worked on features like mutual fund flows and quick links.',
       ],
-      meta: 'Core team · Home page redesign · FIT rules · [Years]',
-      link: null as string | null, // [App Store URL]
+      meta: 'Core team · Home page redesign · FIT rules',
+      link: null as string | null,
       screen: {
         src: 'images/fi-rules.jpg',
         label: 'Fi Money screen',
@@ -139,7 +139,7 @@ export const apps = {
       category: 'Parenting',
       name: 'EveryParent',
       body: ['Age-by-age parenting tips, local resources and family activities for parents in Palm Beach County, Florida.'],
-      meta: '[Your role] · [Years]',
+      meta: '',
       link: 'https://apps.apple.com/us/app/everyparent/id1230602242' as string | null,
       screen: { src: null, label: 'EveryParent screen' } as Picture,
     },
@@ -237,8 +237,8 @@ export const life = {
       short: 'Trekking',
       tag: 'Trekking',
       title: 'On foot in the Himalayas',
-      body: ['Some of my Himalaya trips are on foot. [A line about this trek.]'],
-      note: '[Place] · [Month year]',
+      body: ['Some of my Himalaya trips are on foot.'],
+      note: null as string | null,
       photo: { src: 'images/trek.jpg', label: 'Trekking photo', alt: 'Venkat in a hooded jacket with a snow-capped range behind', screens: ['images/trek-2.jpg'] } as Picture,
     },
     {
@@ -272,10 +272,6 @@ export const life = {
   ],
 };
 
-export const quote = {
-  text: '[A line you live by, or a quote you love.]',
-  by: '[Who said it]',
-};
 
 // All projects page: the three AI projects come from `ai`; the rest are his
 // public GitHub repos (venkatchm), grouped. Descriptions only where the repo has one.
