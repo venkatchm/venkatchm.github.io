@@ -175,7 +175,12 @@ export const life = {
         "In recent times, I've developed an interest in bird watching. Chennai has many bird hotspots, so it's easier to see many birds during the winter season.",
       ],
       note: null as string | null,
-      photo: { src: null, label: 'Bird photo' } as Picture,
+      photo: {
+        src: 'images/birds-heron.jpg',
+        label: 'Bird watching',
+        alt: 'A grey heron in flight over water, then Venkat with a telephoto lens by a lake, with binoculars, and on a birding walk with a group',
+        screens: ['images/birds-camera.jpg', 'images/birds-binoculars.jpg', 'images/birds-group.jpg'],
+      } as Picture,
     },
     {
       id: 'history',

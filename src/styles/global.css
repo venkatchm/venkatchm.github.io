@@ -57,6 +57,9 @@ img { display: block; max-width: 100%; }
 .cycle img:nth-child(3) { animation-delay: -3s; }
 @keyframes cycle3 { 0%, 30% { opacity: 1; } 36%, 94% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes cycle2 { 0%, 45% { opacity: 1; } 55%, 92% { opacity: 0; } 100% { opacity: 1; } }
+.cycle-4 img { animation-name: cycle4; animation-duration: 12s; }
+.cycle-4 img:nth-child(2) { animation-delay: -9s; } .cycle-4 img:nth-child(3) { animation-delay: -6s; } .cycle-4 img:nth-child(4) { animation-delay: -3s; }
+@keyframes cycle4 { 0%, 22% { opacity: 1; } 27%, 95% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cycle img { animation: none; } .cycle img:first-child { opacity: 1; } }
 /* Only the photo in front rotates: side carousel cards and hidden phone
    screens hold on their first image, and restart from it when they come forward. */
