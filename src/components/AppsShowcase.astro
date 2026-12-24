@@ -11,7 +11,8 @@ const total = String(apps.items.length).padStart(2, '0');
     <h2>{apps.heading}</h2>
     <p>{apps.lede}</p>
   </div>
-  <div class="apps-panel" style={`timeline-scope: ${scope}`}>
+  <div class="apps-panel">
+  <div class="apps-row" style={`timeline-scope: ${scope}`}>
     <div class="stick">
       <div class="phone rise">
         <div class="phone-screen">
@@ -36,5 +37,6 @@ const total = String(apps.items.length).padStart(2, '0');
         </div>
       ))}
     </div>
+  </div>
   </div>
 </section>
