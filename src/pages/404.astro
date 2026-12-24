@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import { url } from '../lib/url';
+---
+<Base title="Not found">
+  <div class="col">
+    <Nav />
+    <section class="intro">
+      <h1 class="serif">This page wandered off.</h1>
+      <p class="serif"><a href={url('')}>Back to the start</a></p>
+    </section>
+  </div>
+</Base>

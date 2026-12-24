@@ -1,0 +1,43 @@
+---
+// One pinned laptop: the lid opens as orch scrolls in, terminal lines type in,
+// then screens slide up for the next projects.
+import Picture from './Picture.astro';
+import { ai } from '../data/site';
+const [, b2, b3] = ai.items;
+const total = String(ai.items.length).padStart(2, '0');
+---
+<section id="ai" class="ai">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <h2>{ai.heading}</h2>
+      <p>{ai.lede}</p>
+    </div>
+    <div class="ai-row">
+      <div class="stick">
+        <div class="laptop lid">
+          <div class="layer"><Picture pic={b3.screen} contain /></div>
+          <div class="layer sw b2"><Picture pic={b2.screen} contain /></div>
+          <div class="layer sw b1 term" aria-label="orch run, illustrated">
+            {ai.terminal.map((line, i) => <div class={`ln l${i + 1}`}>{line}</div>)}
+          </div>
+        </div>
+        <div class="laptop-base" aria-hidden="true"></div>
+      </div>
+      <div class="steps">
+        {ai.items.map((item, i) => (
+          <div class={`step tl-b${i + 1}`}>
+            <span class="k"><span class="mono">{String(i + 1).padStart(2, '0')} / {total}</span> · {item.category}</span>
+            <h3>{item.name}</h3>
+            <p>{item.body}</p>
+            {item.link
+              ? <a class="go" href={item.link}>{item.linkText}</a>
+              : <span class="go" style="font-size:15px;font-weight:600;color:#7FD6C8">[{item.linkText.replace(' →', '')} link] →</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="chips fade">
+      {ai.chips.map((c) => <span><strong>{c.name}</strong> · {c.note}</span>)}
+    </div>
+  </div>
+</section>

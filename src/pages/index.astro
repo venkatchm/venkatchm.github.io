@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AppsShowcase from '../components/AppsShowcase.astro';
+import AIShowcase from '../components/AIShowcase.astro';
+import OffTheKeyboard from '../components/OffTheKeyboard.astro';
+import { intro, now, quote } from '../data/site';
+import { url } from '../lib/url';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0) || a.data.order - b.data.order,
+);
+const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '[date]');
+---
+<Base>
+  <div class="col">
+    <Nav />
+    <header class="intro" id="top">
+      <h1 class="serif">Hi, I'm Venkat.</h1>
+      {intro.map((p) => <p class="serif">{p}</p>)}
+      <p class="serif">
+        Off the keyboard, I'm a big fan of cricket and <a href="#racing">MotoGP</a>, I go to the
+        <a href="#himalayas">Himalayas</a> whenever I can, I watch <a href="#birds">birds</a>, and I chase
+        <a href="#history">South Indian history</a>.
+      </p>
+      <div class="start">
+        <span>Start here:</span>
+        <a href={url('writing/')}>writing</a>
+        <a href="#now">now</a>
+        <a href="#hello">[reading list]</a>
+      </div>
+    </header>
+
+    <section id="now" class="now">
+      <div class="now-head"><span>Now</span><span>{now.month}</span></div>
+      {now.items.map((item) => <p set:html={item} />)}
+    </section>
+
+    <section id="writing" class="writing">
+      <h2 class="eyebrow">Latest writing</h2>
+      {posts.slice(0, 4).map((post) => (
+        <a class="post-row" href={url(`writing/${post.id}/`)}>
+          <span class="top">
+            <span class="t">{post.data.title}{post.data.draft && <span class="badge">Draft</span>}</span>
+            <span class="m">{fmt(post.data.date)} · {post.data.kind}</span>
+          </span>
+          <span class="d">{post.data.teaser}</span>
+        </a>
+      ))}
+      <a class="more" href={url('writing/')}>All writing →</a>
+    </section>
+  </div>
+
+  <AppsShowcase />
+  <AIShowcase />
+  <OffTheKeyboard />
+
+  <div class="col">
+    <blockquote class="quote fade">“{quote.text}”<cite>{quote.by}</cite></blockquote>
+    <Footer />
+  </div>
+</Base>

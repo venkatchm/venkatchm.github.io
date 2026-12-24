@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { url } from '../../lib/url';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0) || a.data.order - b.data.order,
+);
+const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '[date]');
+---
+<Base title="Writing">
+  <div class="col">
+    <Nav />
+    <section class="writing" style="padding-top:24px">
+      <h1 class="serif" style="font-size:44px;margin:0 0 16px">Writing</h1>
+      {posts.map((post) => (
+        <a class="post-row" href={url(`writing/${post.id}/`)}>
+          <span class="top">
+            <span class="t">{post.data.title}{post.data.draft && <span class="badge">Draft</span>}</span>
+            <span class="m">{fmt(post.data.date)} · {post.data.kind}</span>
+          </span>
+          <span class="d">{post.data.teaser}</span>
+        </a>
+      ))}
+    </section>
+    <Footer />
+  </div>
+</Base>

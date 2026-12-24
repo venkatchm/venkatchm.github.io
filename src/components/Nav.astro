@@ -1,0 +1,20 @@
+---
+import Picture from './Picture.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+const home = url('');
+---
+<nav class="nav" aria-label="Main">
+  <a class="brand" href={home}>
+    <div class="avatar"><Picture pic={site.headshot} /></div>
+    {site.name}
+  </a>
+  <div class="nav-links">
+    <a href={url('writing/')}>Writing</a>
+    <a href={`${home}#apps`}>Apps</a>
+    <a href={`${home}#ai`}>AI work</a>
+    <a href={`${home}#life`}>Life</a>
+    <a href={`${home}#now`}>Now</a>
+    <a href={url('rss.xml')}>RSS</a>
+  </div>
+</nav>

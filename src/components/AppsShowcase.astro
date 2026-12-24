@@ -1,0 +1,38 @@
+---
+// One pinned phone; app screens slide up out of it as each step scrolls past.
+import Picture from './Picture.astro';
+import { apps } from '../data/site';
+const [a1, a2, a3] = apps.items;
+const total = String(apps.items.length).padStart(2, '0');
+---
+<section id="apps" class="apps">
+  <div class="sec-head fade">
+    <h2>{apps.heading}</h2>
+    <p>{apps.lede}</p>
+  </div>
+  <div class="apps-panel">
+    <div class="stick">
+      <div class="phone rise">
+        <div class="phone-screen">
+          <div class="layer"><Picture pic={a3.screen} contain /></div>
+          <div class="layer sw a2"><Picture pic={a2.screen} contain /></div>
+          <div class="layer sw a1"><Picture pic={a1.screen} contain /></div>
+        </div>
+        <div class="phone-cam" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="steps">
+      {apps.items.map((app, i) => (
+        <div class={`step tl-a${i + 1}`}>
+          <span class="k"><span class="mono">{String(i + 1).padStart(2, '0')} / {total}</span> · {app.category}</span>
+          <h3>{app.name}</h3>
+          {app.body.map((p) => <p>{p}</p>)}
+          <span class="meta">{app.meta}</span>
+          {app.link
+            ? <a class="go" href={app.link}>See it on the App Store →</a>
+            : i > 0 && <span class="go accent">[App Store link] →</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

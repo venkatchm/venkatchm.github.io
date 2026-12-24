@@ -1,0 +1,18 @@
+---
+import { links } from '../data/site';
+const mail = links.email ? `mailto:${links.email}` : null;
+---
+<footer class="footer" id="hello">
+  <form class="sub" onsubmit="return false" aria-labelledby="sub-label">
+    <label id="sub-label" for="sub-email" style="flex-basis:100%">Get new posts by email</label>
+    <input id="sub-email" type="email" placeholder="you@example.com" />
+    <button type="submit">Subscribe</button>
+    <span class="sub-note" style="flex-basis:100%">[Newsletter not set up yet. Use RSS for now.]</span>
+  </form>
+  <div class="social">
+    {links.linkedin ? <a href={links.linkedin}>LinkedIn</a> : <span>[LinkedIn]</span>}
+    <a href={links.github}>GitHub</a>
+    {links.x ? <a href={links.x}>X</a> : <span>[X]</span>}
+    {mail ? <a href={mail}>Email</a> : <span>[email]</span>}
+  </div>
+</footer>

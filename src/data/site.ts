@@ -1,0 +1,167 @@
+// Everything on the home page that isn't a blog post lives here.
+// Anything in [square brackets] is a placeholder to replace.
+// For a picture, put the file in public/images/ and set `src: 'images/name.jpg'`.
+// While `src` is null, the site shows a grey box with the label.
+
+export type Picture = { src: string | null; label: string; alt?: string };
+
+export const site = {
+  name: 'Venkat',
+  title: "Venkat's Notebook",
+  description:
+    'Venkat builds iOS apps and software that reasons: agents, retrieval and on-device models.',
+  accent: '#0F6E6E',
+  headshot: { src: null, label: 'Photo', alt: 'Venkat' } as Picture,
+};
+
+export const links = {
+  github: 'https://github.com/venkatchm',
+  linkedin: null as string | null, // [LinkedIn URL]
+  x: null as string | null, // [X URL]
+  email: null as string | null, // [email address]
+};
+
+export const intro = [
+  "I have been working in iOS app development for the past 11 years. I've worked with various clients around the globe on projects of all sizes, from small teams of two developers to large teams with 20 iOS developers on a single project.",
+  'These days I also build software that reasons: agents, retrieval, and models small enough to run on a phone. I learn by building, and I write down what I find.',
+];
+
+export const now = {
+  month: 'December 2026',
+  items: [
+    'Building <strong>pi</strong>, a coding agent, and learning how reinforcement learning trains agents like it.',
+    'Running small models on-device with MLX and Core ML.',
+  ],
+};
+
+export const apps = {
+  heading: "Apps in people's pockets",
+  lede: '11 years of iOS, for clients around the globe and a few indie apps of my own. Here are three.',
+  items: [
+    {
+      category: 'Indie app',
+      name: 'Funnel',
+      body: [
+        "In my early career, I built a few indie apps. One of them, Funnel, was a spam filter. It's no longer on the App Store, but its icon was featured in a slide at WWDC 2018 to showcase apps using the latest iOS features.",
+        'Guess what? I was actually at the WWDC venue, attending the event in person!',
+      ],
+      meta: 'Spam filter · WWDC 2018',
+      link: null as string | null,
+      screen: { src: null, label: 'Funnel icon' } as Picture,
+    },
+    {
+      category: '[Category]',
+      name: '[App name 2]',
+      body: ['[One or two lines on what it does and the hard part you solved.]'],
+      meta: '[Users] · [Your role] · [Years]',
+      link: null as string | null, // [App Store URL]
+      screen: { src: null, label: 'App 2 screen' } as Picture,
+    },
+    {
+      category: '[Category]',
+      name: '[App name 3]',
+      body: ['[One or two lines on what it does and the hard part you solved.]'],
+      meta: '[Users] · [Your role] · [Years]',
+      link: null as string | null, // [App Store URL]
+      screen: { src: null, label: 'App 3 screen' } as Picture,
+    },
+  ],
+};
+
+export const ai = {
+  heading: "What I'm building with AI",
+  lede: 'Agents, retrieval and on-device models. Each one started as a question I wanted to answer by building.',
+  items: [
+    {
+      category: 'Agents',
+      name: 'orch',
+      body: 'A multi-agent harness that takes a Jira ticket all the way to a pull request.',
+      linkText: 'How I built it →',
+      link: null as string | null, // [link to post or repo]
+    },
+    {
+      category: 'On-device',
+      name: 'ifp-nano',
+      body: 'Pruning a small model so it can follow instructions on the phone itself, with MLX and Core ML.',
+      linkText: 'Read the notes →',
+      link: null as string | null,
+      screen: { src: null, label: 'ifp-nano demo' } as Picture,
+    },
+    {
+      category: 'Retrieval',
+      name: 'CreditAssistant',
+      body: 'A GLBA-aware assistant that answers credit questions from the right documents, and only those.',
+      linkText: 'See how it works →',
+      link: null as string | null,
+      screen: { src: null, label: 'CreditAssistant screenshot' } as Picture,
+    },
+  ],
+  // The terminal lines shown in the laptop for orch.
+  terminal: [
+    '$ orch run [TICKET-KEY]',
+    '→ read the ticket from Jira',
+    '→ created a git worktree',
+    '→ Claude Code agent working in tmux',
+    '→ pull request opened for review',
+  ],
+  chips: [
+    { name: 'pi', note: 'a coding agent' },
+    { name: 'Alavu', note: 'LLM cost control' },
+    { name: 'VoteReady TN', note: 'find your polling booth' },
+  ],
+};
+
+export const life = {
+  heading: 'Off the keyboard',
+  lede: 'Cricket, MotoGP, mountains, birds and old stones.',
+  items: [
+    {
+      id: 'racing',
+      short: 'Racing',
+      tag: 'MotoGP and cricket',
+      title: 'Racing in my twenties',
+      body: ['In my twenties, I used to participate in motorcycle races. Nowadays, I mostly just watch MotoGP on TV.'],
+      note: "I'm a big fan of cricket, too.",
+      photo: { src: null, label: 'Motorcycle racing photo' } as Picture,
+    },
+    {
+      id: 'himalayas',
+      short: 'Himalayas',
+      tag: 'The Himalayas',
+      title: 'Umling La, 19,000 feet',
+      body: [
+        "I like the Himalayas. Once a year or at least once every two years, I go there for trekking or motorcycle riding. In October 2023, I completed the Umling La Pass, the world's highest motorable road, 19,000 feet above sea level.",
+      ],
+      note: 'October 2023',
+      photo: { src: null, label: 'Umling La photo' } as Picture,
+    },
+    {
+      id: 'birds',
+      short: 'Birds',
+      tag: 'Bird watching',
+      title: 'Winter birds in Chennai',
+      body: [
+        "In recent times, I've developed an interest in bird watching. Chennai has many bird hotspots, so it's easier to see many birds during the winter season.",
+      ],
+      note: null as string | null,
+      photo: { src: null, label: 'Bird photo' } as Picture,
+    },
+    {
+      id: 'history',
+      short: 'History',
+      tag: 'South Indian history',
+      title: 'Connecting historical dots',
+      body: [
+        "I'm an amateur South Indian historian. Some weekends, I travel to monuments, temples and caves, where I study idols, architecture and old scripts. It feels like deciphering pieces of the past.",
+        'Recently, I travelled to one of the lesser-known hills in Odisha, in search of a 1,000-year-old king\'s emblem.',
+      ],
+      note: null as string | null,
+      photo: { src: null, label: 'Temple, cave or old script' } as Picture,
+    },
+  ],
+};
+
+export const quote = {
+  text: '[A line you live by, or a quote you love.]',
+  by: '[Who said it]',
+};

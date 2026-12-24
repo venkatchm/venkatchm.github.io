@@ -1,0 +1,10 @@
+---
+// Shows the picture if `src` is set, otherwise a labelled grey placeholder.
+import { url } from '../lib/url';
+import type { Picture as Pic } from '../data/site';
+interface Props { pic: Pic; contain?: boolean; class?: string }
+const { pic, contain = false, class: cls = '' } = Astro.props;
+---
+{pic.src
+  ? <img class:list={['pic', { contain }, cls]} src={url(pic.src)} alt={pic.alt ?? pic.label} loading="lazy" />
+  : <div class:list={['ph', cls]} role="img" aria-label={`Placeholder: ${pic.label}`}>{pic.label}</div>}

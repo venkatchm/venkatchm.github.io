@@ -1,0 +1,85 @@
+---
+// Clickable carousel: the centre photo is the current one; the side photos,
+// arrows and dots move it. Works with keyboard; without JS the first item shows.
+import Picture from './Picture.astro';
+import { life } from '../data/site';
+const n = life.items.length;
+const pos = (k: number) => (k === 0 ? 'c' : k === 1 ? 'r' : k === n - 1 ? 'l' : 'h');
+const total = String(n).padStart(2, '0');
+---
+<section id="life" class="life">
+  <div class="sec-head fade">
+    <h2>{life.heading}</h2>
+    <p>{life.lede}</p>
+  </div>
+  <div class="carrow" data-carousel>
+    <div class="stage">
+      {life.items.map((item, k) => (
+        <button class="car" type="button" data-pos={pos(k)} data-k={k} aria-label={item.short} tabindex={pos(k) === 'l' || pos(k) === 'r' ? 0 : -1}>
+          <Picture pic={item.photo} />
+        </button>
+      ))}
+    </div>
+    <div class="car-text">
+      <div aria-live="polite">
+        {life.items.map((item, k) => (
+          <div class="slide" id={item.id} hidden={k !== 0} data-slide={k}>
+            <span class="k"><span class="mono">{String(k + 1).padStart(2, '0')} / {total}</span> · {item.tag}</span>
+            <h3>{item.title}</h3>
+            {item.body.map((p) => <p>{p}</p>)}
+            {item.note && <span class="note">{item.note}</span>}
+          </div>
+        ))}
+      </div>
+      <div class="car-ctrl">
+        <button class="car-arrow" type="button" data-prev aria-label="Previous">←</button>
+        <div class="dots">
+          {life.items.map((item, k) => (
+            <button class="dot" type="button" data-dot={k} aria-label={`Show ${item.short}`} aria-current={k === 0 ? 'true' : 'false'}><span></span></button>
+          ))}
+        </div>
+        <button class="car-arrow" type="button" data-next aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const cards = [...root.querySelectorAll<HTMLButtonElement>('.car')];
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    const n = cards.length;
+    let i = 0;
+    const show = (k: number) => {
+      i = ((k % n) + n) % n;
+      cards.forEach((card, j) => {
+        const d = (((j - i) % n) + n) % n;
+        const p = d === 0 ? 'c' : d === 1 ? 'r' : d === n - 1 ? 'l' : 'h';
+        card.dataset.pos = p;
+        card.tabIndex = p === 'l' || p === 'r' ? 0 : -1;
+      });
+      slides.forEach((s, j) => (s.hidden = j !== i));
+      dots.forEach((dot, j) => dot.setAttribute('aria-current', String(j === i)));
+    };
+    cards.forEach((card) =>
+      card.addEventListener('click', () => {
+        if (card.dataset.pos === 'l') show(i - 1);
+        else if (card.dataset.pos === 'r') show(i + 1);
+      }),
+    );
+    dots.forEach((dot, j) => dot.addEventListener('click', () => show(j)));
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+    // Open the right item when arriving from an intro link like #birds.
+    const fromHash = () => {
+      const k = slides.findIndex((s) => '#' + s.id === location.hash);
+      if (k >= 0) {
+        show(k);
+        root.closest('section')?.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+</script>
