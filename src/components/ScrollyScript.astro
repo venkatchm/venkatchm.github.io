@@ -3,14 +3,30 @@
   // scrolled, and switch the device screen and its text together.
   const sections = [...document.querySelectorAll<HTMLElement>('[data-scrolly]')];
   const narrow = matchMedia('(max-width: 820px)');
+  // Size each pinned block to its content, so the section has no empty
+  // full-screen margins above and below it.
+  const pins = new Map<HTMLElement, number>();
+  const measure = () => {
+    for (const el of sections) {
+      const pin = el.querySelector<HTMLElement>('.scrolly-pin');
+      if (!pin) continue;
+      el.style.removeProperty('--pin-h');
+      const h = pin.offsetHeight;
+      pins.set(el, h);
+      el.style.setProperty('--pin-h', `${h}px`);
+    }
+  };
+  measure();
   let ticking = false;
   const update = () => {
     ticking = false;
     if (narrow.matches) return;
     for (const el of sections) {
       const n = Number(el.dataset.n);
-      const total = el.offsetHeight - innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total)) : 0;
+      const pinH = Math.min(pins.get(el) ?? innerHeight, innerHeight);
+      const stickAt = Math.max(0, (innerHeight - pinH) / 2);
+      const total = el.offsetHeight - pinH;
+      const p = total > 0 ? Math.min(1, Math.max(0, (stickAt - el.getBoundingClientRect().top) / total)) : 0;
       const idx = String(Math.min(n - 1, Math.floor(p * n)));
       if (el.dataset.active === idx) continue;
       el.dataset.active = idx;
@@ -23,6 +39,7 @@
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('resize', () => { measure(); onScroll(); });
+  addEventListener('load', () => { measure(); onScroll(); });
   update();
 </script>

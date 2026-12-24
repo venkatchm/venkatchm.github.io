@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { ai, projects } from '../data/site';
+import { url } from '../lib/url';
+const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.href) : l.href);
+---
+<Base title="Projects" description={projects.lede}>
+  <div class="col">
+    <Nav />
+    <section class="pj">
+      <div class="sec-head page-head"><h1>{projects.heading}</h1><p>{projects.lede}</p></div>
+
+      <h2 class="pj-h">AI</h2>
+      <ul class="pj-feat">
+        {ai.items.map((p) => (
+          <li>
+            <span class="pj-k">{p.category}</span>
+            <h3>{p.name}</h3>
+            <p>{p.body}</p>
+            <div class="t2-links">{p.links.map((l) => <a href={href(l)}>{l.text} {l.internal ? '→' : '↗'}</a>)}</div>
+          </li>
+        ))}
+      </ul>
+      <p class="pj-building"><span>Also building:</span> {projects.building.map((b, i) => <>{i > 0 && ' · '}<strong>{b.name}</strong>, {b.note}</>)}</p>
+
+      {projects.groups.map((g) => (
+        <>
+          <h2 class="pj-h">{g.name}</h2>
+          <ul class="pj-list">
+            {g.repos.map((r) => (
+              <li>
+                <a href={`https://github.com/venkatchm/${r.name}`}>{r.name} ↗</a>
+                <span class="pj-meta">{[r.lang, r.year].filter(Boolean).join(' · ')}</span>
+                {r.desc && <span class="pj-desc">{r.desc}</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
+    <Footer />
+  </div>
+</Base>

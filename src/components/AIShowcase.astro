@@ -64,8 +64,6 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
         </div>
       </div>
     </div>
-    <div class="chips fade">
-      {ai.chips.map((c) => <span><strong>{c.name}</strong> · {c.note}</span>)}
-    </div>
+    <a class="all-projects" href={url('projects/')}>See all my projects →</a>
   </div>
 </section>

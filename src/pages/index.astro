@@ -1,17 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import AppsShowcase from '../components/AppsShowcase.astro';
 import AIShowcase from '../components/AIShowcase.astro';
-import { intro, introShort, now, skills } from '../data/site';
+import { intro, introShort, skills } from '../data/site';
 import { url } from '../lib/url';
 
-const posts = (await getCollection('writing')).sort(
-  (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0) || a.data.order - b.data.order,
-);
-const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '[date]');
 ---
 <Base>
   <div class="col">
@@ -33,30 +28,11 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
       </details>
       <div class="start">
         <span>Start here:</span>
-        <a href={url('writing/')}>writing</a>
-        <a href="#now">now</a>
+        <a href={url('projects/')}>projects</a>
+        <a href={url('talks/')}>talks</a>
         <a href={url('books/')}>books</a>
       </div>
     </header>
-
-    <section id="now" class="now">
-      <div class="now-head"><span>Now</span><span>{now.month}</span></div>
-      {now.items.map((item) => <p set:html={item} />)}
-    </section>
-
-    <section id="writing" class="writing">
-      <h2 class="eyebrow">Latest writing</h2>
-      {posts.slice(0, 4).map((post) => (
-        <a class="post-row" href={url(`writing/${post.id}/`)}>
-          <span class="top">
-            <span class="t">{post.data.title}{post.data.draft && <span class="badge">Draft</span>}</span>
-            <span class="m">{fmt(post.data.date)} · {post.data.kind}</span>
-          </span>
-          <span class="d">{post.data.teaser}</span>
-        </a>
-      ))}
-      <a class="more" href={url('writing/')}>All writing →</a>
-    </section>
   </div>
 
   <AppsShowcase />

@@ -276,3 +276,52 @@ export const quote = {
   text: '[A line you live by, or a quote you love.]',
   by: '[Who said it]',
 };
+
+// All projects page: the three AI projects come from `ai`; the rest are his
+// public GitHub repos (venkatchm), grouped. Descriptions only where the repo has one.
+export const projects = {
+  heading: 'Projects',
+  lede: 'Everything I have in public, from recent AI work back to my early iOS experiments.',
+  building: [
+    { name: 'pi', note: 'a coding agent' },
+    { name: 'Alavu', note: 'LLM cost control' },
+    { name: 'VoteReady TN', note: 'find your polling booth' },
+  ],
+  groups: [
+    {
+      name: 'AI and Python',
+      repos: [
+        { name: 'rubrix', year: '2025', lang: 'Python' },
+        { name: 'Chat', year: '2025', lang: 'Dockerfile' },
+        { name: 'PythonLearning', year: '2025', lang: 'Jupyter Notebook' },
+        { name: 'CursorExperiment', year: '2025' },
+        { name: 'Movie', year: '2025' },
+      ],
+    },
+    {
+      name: 'iOS and Swift',
+      repos: [
+        { name: 'SwiftIndia-SwiftUI-Talk', year: '2019', lang: 'Swift', desc: 'Demo code from my SwiftUI talk at Swift India, Hyderabad.' },
+        { name: 'SwiftUI-Learning', year: '2020' },
+        { name: 'AdTesting', year: '2016', lang: 'Objective-C' },
+        { name: 'LivePlayground', year: '2016', lang: 'Swift' },
+        { name: 'codebeat', year: '2016', lang: 'Swift' },
+        { name: 'UniversalLink', year: '2015', lang: 'HTML' },
+        { name: 'Xcode-Documentation', year: '2013' },
+      ],
+    },
+    {
+      name: 'Web',
+      repos: [
+        { name: 'ReactLearning', year: '2021' },
+        { name: 'AngularExperiments', year: '2018', lang: 'TypeScript' },
+        { name: 'NodeJSExperiments', year: '2018', lang: 'JavaScript' },
+        { name: 'PWA', year: '2017', desc: 'Progressive web apps using React.' },
+      ],
+    },
+    {
+      name: 'Talks',
+      repos: [{ name: 'talks', year: '2026', desc: 'Slides from my talks.' }],
+    },
+  ] as { name: string; repos: { name: string; year: string; lang?: string; desc?: string }[] }[],
+};
