@@ -5,9 +5,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import AppsShowcase from '../components/AppsShowcase.astro';
 import AIShowcase from '../components/AIShowcase.astro';
-import OffTheKeyboard from '../components/OffTheKeyboard.astro';
-import { intro, introShort, now, skills, books, talks } from '../data/site';
-import Picture from '../components/Picture.astro';
+import { intro, introShort, now, skills } from '../data/site';
 import { url } from '../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -28,7 +26,7 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
       </div>
       <div class="bio bio-short">{introShort.map((p) => <p class="serif" set:html={p} />)}</div>
       <div class="bio bio-long">{intro.map((p) => <p class="serif" set:html={p} />)}</div>
-      <p class="serif">Off the keyboard, I'm a big fan of cricket and <a href="#racing">MotoGP</a>, I go to the <a href="#himalayas">Himalayas</a> whenever I can, I watch <a href="#birds">birds</a>, and I chase <a href="#history">South Indian history</a>.</p>
+      <p class="serif">Off the keyboard, I'm a big fan of cricket and <a href={url('life/#racing')}>MotoGP</a>, I go to the <a href={url('life/#himalayas')}>Himalayas</a> whenever I can, I watch <a href={url('life/#birds')}>birds</a>, and I chase <a href={url('life/#history')}>South Indian history</a>.</p>
       <details class="skills">
         <summary>Key areas of expertise</summary>
         <ul>{skills.map((k) => <li>{k}</li>)}</ul>
@@ -37,7 +35,7 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
         <span>Start here:</span>
         <a href={url('writing/')}>writing</a>
         <a href="#now">now</a>
-        <a href="#books">books</a>
+        <a href={url('books/')}>books</a>
       </div>
     </header>
 
@@ -63,42 +61,8 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
 
   <AppsShowcase />
   <AIShowcase />
-  <OffTheKeyboard />
 
   <div class="col">
-    <section id="talks" class="talks">
-      <div class="sec-head"><h2>{talks.heading}</h2></div>
-      <div class="talk-hero"><Picture pic={talks.photo} /></div>
-      <ul class="talk-list">
-        {talks.items.map((t) => (
-          <li>
-            {t.photo
-              ? <div class="talk-photo"><Picture pic={t.photo} /></div>
-              : <div class="talk-photo type" aria-hidden="true"><span>{t.title}</span></div>}
-            <div class="talk-body">
-              <span class="k">{[t.event, t.date].filter(Boolean).join(' · ')}</span>
-              <h3>{t.title}</h3>
-              {t.blurb && <p class="blurb">{t.blurb}</p>}
-              {t.links.length > 0 && <div class="go-row">{t.links.map((l) => <a class="go" href={'internal' in l && l.internal ? url(l.href) : l.href}>{l.text} →</a>)}</div>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-    <section id="books" class="books">
-      <div class="sec-head"><h2>{books.heading}</h2></div>
-      <ul class="book-grid">
-        {books.items.map((b) => (
-          <li>
-            {b.cover
-              ? <img class="cover" src={url(b.cover)} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" />
-              : <div class="cover type" aria-hidden="true"><span class="ct">{b.title}</span><span class="ca">{b.author}</span></div>}
-            <span class="t">{b.title}</span>
-            <span class="a">{b.author}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
     <Footer />
   </div>
 

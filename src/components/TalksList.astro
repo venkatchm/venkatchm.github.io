@@ -1,11 +1,11 @@
 ---
-// Redesign: one photo, then a quiet list of talks (event on the left, title and links on the right).
-import Picture from '../Picture.astro';
-import { talks } from '../../data/site';
-import { url } from '../../lib/url';
+// Talks page: one photo, then a quiet list of talks (event on the left, title and links on the right).
+import Picture from './Picture.astro';
+import { talks } from '../data/site';
+import { url } from '../lib/url';
 ---
 <section id="talks" class="t2">
-  <div class="sec-head"><h2>{talks.heading}</h2></div>
+  <div class="sec-head page-head"><h1>{talks.heading}</h1></div>
   <figure class="t2-photo"><Picture pic={talks.photo} /></figure>
   <ul class="t2-list">
     {talks.items.map((t) => (
