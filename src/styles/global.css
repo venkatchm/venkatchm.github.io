@@ -328,3 +328,4 @@ img { display: block; max-width: 100%; }
 .talk-body .k { font-size: 14px; color: var(--muted); }
 .talk-body h3 { margin: 0; font: 600 24px/1.25 var(--serif); }
 .talk-body .go { color: var(--accent); font-weight: 600; font-size: 15px; text-decoration: none; }
+.talk-body .blurb { margin: 2px 0 4px; font: 17px/1.5 var(--serif); color: var(--text-3); }

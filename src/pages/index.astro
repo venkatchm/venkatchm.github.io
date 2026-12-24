@@ -77,7 +77,8 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
             <div class="talk-body">
               <span class="k">{t.event} · {t.date}</span>
               <h3>{t.title}</h3>
-              {t.links.length > 0 && <div class="go-row">{t.links.map((l) => <a class="go" href={l.href}>{l.text} →</a>)}</div>}
+              {t.blurb && <p class="blurb">{t.blurb}</p>}
+              {t.links.length > 0 && <div class="go-row">{t.links.map((l) => <a class="go" href={'internal' in l && l.internal ? url(l.href) : l.href}>{l.text} →</a>)}</div>}
             </div>
           </li>
         ))}
