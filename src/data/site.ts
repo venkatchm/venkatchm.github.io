@@ -40,17 +40,6 @@ export const apps = {
   lede: '11 years of iOS, for clients around the globe and a few indie apps of my own. Here are four.',
   items: [
     {
-      category: 'Indie app',
-      name: 'Funnel',
-      body: [
-        "In my early career, I built a few indie apps. One of them, Funnel, was a spam filter. It's no longer on the App Store, but its icon was featured in a slide at WWDC 2018 to showcase apps using the latest iOS features.",
-        'Guess what? I was actually at the WWDC venue, attending the event in person!',
-      ],
-      meta: 'Spam filter · WWDC 2018',
-      link: null as string | null,
-      screen: { src: null, label: 'Funnel icon' } as Picture,
-    },
-    {
       category: 'Finance',
       name: 'Experian',
       body: [
@@ -82,8 +71,20 @@ export const apps = {
       name: 'EveryParent',
       body: ['Age-by-age parenting tips, local resources and family activities for parents in Palm Beach County, Florida.'],
       meta: '[Your role] · [Years]',
-      link: null as string | null, // [App Store URL]
+      link: 'https://apps.apple.com/us/app/everyparent/id1230602242' as string | null,
       screen: { src: null, label: 'EveryParent screen' } as Picture,
+    },
+    {
+      category: 'Indie app',
+      name: 'Funnel',
+      body: [
+        "In my early career, I built a few indie apps. One of them, Funnel, was a spam filter. It's no longer on the App Store, but its icon was featured in a slide at WWDC 2018 to showcase apps using the latest iOS features.",
+        'Guess what? I was actually at the WWDC venue, attending the event in person!',
+      ],
+      meta: 'Spam filter · WWDC 2018',
+      link: null as string | null,
+      noStore: true,
+      screen: { src: null, label: 'Funnel icon' } as Picture,
     },
   ],
 };

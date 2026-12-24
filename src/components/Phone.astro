@@ -1,0 +1,14 @@
+---
+// A generic modern phone frame drawn in CSS: thin bezel, rounded corners,
+// a pill-shaped camera cut-out and side buttons. No brand marks.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class:list={['phone', cls]}>
+  <span class="phone-btn action" aria-hidden="true"></span>
+  <span class="phone-btn vol-up" aria-hidden="true"></span>
+  <span class="phone-btn vol-down" aria-hidden="true"></span>
+  <span class="phone-btn power" aria-hidden="true"></span>
+  <div class="phone-screen"><slot /></div>
+  <div class="phone-island" aria-hidden="true"></div>
+</div>
