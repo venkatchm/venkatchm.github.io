@@ -18,7 +18,9 @@ export const site = {
 export const links = {
   github: 'https://github.com/venkatchm',
   linkedin: 'https://www.linkedin.com/in/venkatchm/' as string | null,
-  x: null as string | null, // [X URL]
+  x: 'https://x.com/venkatchm' as string | null,
+  huggingface: 'https://huggingface.co/venkatchm',
+  instagram: 'https://www.instagram.com/venkatachalam_p/',
   email: null as string | null, // [email address]
 };
 
