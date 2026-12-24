@@ -32,6 +32,23 @@ export const intro = [
   'I enjoy working across the stack, trying new things, and turning hard engineering problems into practical systems that scale. I learn by building, and I write down what I find.',
 ];
 
+// The short bio, built only from sentences in the long one.
+export const introShort = [
+  "I'm a software engineer and technical lead. For 13+ years I've built software that people use every day, starting with 25+ iOS <a href=\"#apps\">apps</a> and now with <a href=\"#ai\">AI</a>.",
+  '<mark class="hl">I\'m a <strong>Claude Certified Architect – Foundations</strong>, and my focus is building AI-powered software that\'s reliable.</mark>',
+];
+
+// Books: placeholders until Venkat sends his list.
+export const books = {
+  heading: "Books I've read",
+  lede: '[A line about what you like to read.]',
+  items: [
+    { title: '[Book title]', author: '[Author]', note: '[One line on why it stayed with you.]', link: null as string | null },
+    { title: '[Book title]', author: '[Author]', note: '[One line on why it stayed with you.]', link: null as string | null },
+    { title: '[Book title]', author: '[Author]', note: '[One line on why it stayed with you.]', link: null as string | null },
+  ],
+};
+
 export const skills = [
   'Swift, SwiftUI, UIKit & Objective-C',
   'Kotlin Multiplatform (KMP), Android & React Native',

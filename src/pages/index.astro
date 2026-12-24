@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import AppsShowcase from '../components/AppsShowcase.astro';
 import AIShowcase from '../components/AIShowcase.astro';
 import OffTheKeyboard from '../components/OffTheKeyboard.astro';
-import { intro, now, skills } from '../data/site';
+import { intro, introShort, now, skills, books } from '../data/site';
 import { url } from '../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -18,8 +18,15 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
   <div class="col">
     <Nav />
     <header class="intro" id="top">
-      <h1 class="serif">Hi, I'm Venkat.</h1>
-      {intro.map((p) => <p class="serif" set:html={p} />)}
+      <div class="intro-top">
+        <h1 class="serif">Hi, I'm Venkat.</h1>
+        <div class="bio-switch" role="group" aria-label="Bio length">
+          <button type="button" data-bio-set="short" aria-pressed="true">Short</button>
+          <button type="button" data-bio-set="long" aria-pressed="false">Long</button>
+        </div>
+      </div>
+      <div class="bio bio-short">{introShort.map((p) => <p class="serif" set:html={p} />)}</div>
+      <div class="bio bio-long">{intro.map((p) => <p class="serif" set:html={p} />)}</div>
       <p class="serif">Off the keyboard, I'm a big fan of cricket and <a href="#racing">MotoGP</a>, I go to the <a href="#himalayas">Himalayas</a> whenever I can, I watch <a href="#birds">birds</a>, and I chase <a href="#history">South Indian history</a>.</p>
       <details class="skills">
         <summary>Key areas of expertise</summary>
@@ -29,7 +36,7 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
         <span>Start here:</span>
         <a href={url('writing/')}>writing</a>
         <a href="#now">now</a>
-        <a href="#hello">[reading list]</a>
+        <a href="#books">books</a>
       </div>
     </header>
 
@@ -58,6 +65,32 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
   <OffTheKeyboard />
 
   <div class="col">
+    <section id="books" class="books">
+      <div class="sec-head">
+        <h2>{books.heading}</h2>
+        <p>{books.lede}</p>
+      </div>
+      <ol class="book-list">
+        {books.items.map((b) => (
+          <li>
+            <span class="t">{b.link ? <a href={b.link}>{b.title}</a> : b.title}</span>
+            <span class="a">{b.author}</span>
+            <span class="n">{b.note}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
     <Footer />
   </div>
+
+  <script>
+    const root = document.documentElement;
+    const set = (v: string) => {
+      root.dataset.bio = v;
+      for (const b of document.querySelectorAll<HTMLButtonElement>('[data-bio-set]')) b.setAttribute('aria-pressed', String(b.dataset.bioSet === v));
+      try { localStorage.setItem('bio', v); } catch {}
+    };
+    set(root.dataset.bio === 'long' ? 'long' : 'short');
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-bio-set]')) b.addEventListener('click', () => set(b.dataset.bioSet!));
+  </script>
 </Base>
