@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import AppsShowcase from '../components/AppsShowcase.astro';
 import AIShowcase from '../components/AIShowcase.astro';
 import OffTheKeyboard from '../components/OffTheKeyboard.astro';
-import { intro, now, quote } from '../data/site';
+import { intro, now, quote, skills } from '../data/site';
 import { url } from '../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -19,8 +19,12 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
     <Nav />
     <header class="intro" id="top">
       <h1 class="serif">Hi, I'm Venkat.</h1>
-      {intro.map((p) => <p class="serif">{p}</p>)}
+      {intro.map((p) => <p class="serif" set:html={p} />)}
       <p class="serif">Off the keyboard, I'm a big fan of cricket and <a href="#racing">MotoGP</a>, I go to the <a href="#himalayas">Himalayas</a> whenever I can, I watch <a href="#birds">birds</a>, and I chase <a href="#history">South Indian history</a>.</p>
+      <details class="skills">
+        <summary>Key areas of expertise</summary>
+        <ul>{skills.map((k) => <li>{k}</li>)}</ul>
+      </details>
       <div class="start">
         <span>Start here:</span>
         <a href={url('writing/')}>writing</a>

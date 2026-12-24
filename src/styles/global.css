@@ -78,12 +78,17 @@ img { display: block; max-width: 100%; }
 /* Intro */
 .intro { padding: 56px 0 40px; display: flex; flex-direction: column; gap: 18px; }
 .intro h1 { margin: 0; font-size: 56px; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
-.intro p { margin: 0; font-size: 22px; line-height: 1.6; color: var(--text-2); }
+.intro p { margin: 0; font-size: 20px; line-height: 1.6; color: var(--text-2); }
 .intro p a { color: var(--accent); }
 .start { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; padding-top: 4px; }
 .start span { color: var(--muted); }
 .start a { color: var(--accent); }
-@media (max-width: 600px) { .intro h1 { font-size: 42px; } .intro p { font-size: 19px; } }
+@media (max-width: 600px) { .intro h1 { font-size: 42px; } .intro p { font-size: 18px; } }
+.skills { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+.skills summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.skills ul { margin: 12px 0 2px; padding-left: 18px; columns: 2; column-gap: 28px; color: var(--text-2); line-height: 1.7; }
+.skills li { break-inside: avoid; }
+@media (max-width: 600px) { .skills ul { columns: 1; } }
 
 /* Now */
 .now { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }

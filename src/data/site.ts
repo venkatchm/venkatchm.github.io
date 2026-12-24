@@ -25,8 +25,26 @@ export const links = {
 };
 
 export const intro = [
-  "I have been working in iOS app development for the past 11 years. I've worked with various clients around the globe on projects of all sizes, from small teams of two developers to large teams with 20 iOS developers on a single project.",
-  'These days I also build software that reasons: agents, retrieval, and models small enough to run on a phone. I learn by building, and I write down what I find.',
+  "I'm a software engineer and technical lead. For 13+ years I've built software that people use every day: on phones, on the web, on the backend, and now with AI.",
+  "I started in iOS, and it's still home. I've built and contributed to 25+ <a href=\"#apps\">apps</a> in Swift, Objective-C, UIKit and SwiftUI, for clients around the globe, on teams as small as two developers and as large as twenty. Early on I made a few indie apps of my own. One of them, Funnel, showed up on a slide at WWDC 2018, and I was there in person to see it.",
+  'Over time my work spread across the stack: Kotlin Multiplatform, Android and React Native on mobile, React and Next.js on the web, Python and Node.js on the backend, and the cloud underneath it all. Along the way I moved into designing app architectures, improving how teams build, leading teams and mentoring developers.',
+  'These days most of my time goes into Generative AI: LLM apps, inference, RAG, <a href="#ai">agents</a>, evals, post-training, reinforcement learning environments, and the cloud infrastructure that runs them. I\'m a Claude Certified Architect – Foundations, and my focus is building AI-powered software that\'s reliable.',
+  'I enjoy working across the stack, trying new things, and turning hard engineering problems into practical systems that scale. I learn by building, and I write down what I find.',
+];
+
+export const skills = [
+  'Swift, SwiftUI, UIKit & Objective-C',
+  'Kotlin Multiplatform (KMP), Android & React Native',
+  'React, Next.js & TypeScript',
+  'Python & Node.js',
+  'Combine, Reactive Programming & Structured Concurrency',
+  'Software Architecture & Design Patterns',
+  'LLMs, RAG, AI Agents & AI Evals',
+  'LLM Inference, Post-Training & Reinforcement Learning',
+  'AI Infrastructure, Cloud & Kubernetes',
+  'CI/CD & Engineering Automation',
+  'Technical Leadership, Mentoring & Code Quality',
+  'Agile Development, Estimation & Delivery',
 ];
 
 export const now = {
@@ -39,7 +57,7 @@ export const now = {
 
 export const apps = {
   heading: "Apps in people's pockets",
-  lede: '11 years of iOS, for clients around the globe and a few indie apps of my own. Here are four.',
+  lede: '25+ iOS apps over 13+ years, for clients around the globe and a few indie apps of my own. Here are four.',
   items: [
     {
       category: 'Finance',
