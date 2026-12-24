@@ -158,6 +158,15 @@ export const life = {
       photo: { src: 'images/umling-la.jpg', label: 'Umling La photo', alt: 'Venkat beside the Umling La sign, the highest motorable pass in the world at 19,024 ft', screens: ['images/umling-la-2.jpg'] } as Picture,
     },
     {
+      id: 'trekking',
+      short: 'Trekking',
+      tag: 'Trekking',
+      title: 'On foot in the Himalayas',
+      body: ['Some of my Himalaya trips are on foot. [A line about this trek.]'],
+      note: '[Place] · [Month year]',
+      photo: { src: 'images/trek.jpg', label: 'Trekking photo', alt: 'Venkat in a hooded jacket with a snow-capped range behind', screens: ['images/trek-2.jpg'] } as Picture,
+    },
+    {
       id: 'birds',
       short: 'Birds',
       tag: 'Bird watching',
