@@ -14,8 +14,8 @@ const cur = (p: string) => (here.startsWith(url(p)) ? 'page' : undefined);
   <div class="nav-links">
     <a href={`${home}#apps`}>Apps</a>
     <a href={`${home}#ai`}>AI work</a>
-    <a href={url('life/')} aria-current={cur('life/')}>Life</a>
     <a href={url('talks/')} aria-current={cur('talks/')}>Talks</a>
+    <a href={url('life/')} aria-current={cur('life/')}>Life</a>
     <a href={url('books/')} aria-current={cur('books/')}>Books</a>
     <a href={url('resume/')} aria-current={cur('resume/')}>Resume</a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">

@@ -19,14 +19,14 @@ const pad = (k: number) => String(k).padStart(2, '0');
         <div class="scrolly-device">
           <Phone class="rise">
             {apps.items.map((app, i) => (
-              <div class="layer scr" data-i={i} data-on={i === 0 ? '' : undefined}><Picture pic={app.screen} /></div>
+              <div class="layer scr" data-i={i} data-on={i === 0 ? '' : undefined}>{app.screen.src && <Picture pic={app.screen} />}</div>
             ))}
           </Phone>
         </div>
         <div class="scrolly-text">
           {apps.items.map((app, i) => (
             <div class="step" data-i={i} data-on={i === 0 ? '' : undefined}>
-              <div class="mdevice"><Phone><Picture pic={app.screen} /></Phone></div>
+              {app.screen.src && <div class="mdevice"><Phone><Picture pic={app.screen} /></Phone></div>}
               <span class="k"><span class="mono">{pad(i + 1)} / {pad(n)}</span> · {app.category}</span>
               <h3>{app.name}</h3>
               {app.body.map((p) => <p>{p}</p>)}
