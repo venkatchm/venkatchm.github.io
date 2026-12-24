@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import AppsShowcase from '../components/AppsShowcase.astro';
 import AIShowcase from '../components/AIShowcase.astro';
 import OffTheKeyboard from '../components/OffTheKeyboard.astro';
-import { intro, now, quote, skills } from '../data/site';
+import { intro, now, skills } from '../data/site';
 import { url } from '../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -58,7 +58,6 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
   <OffTheKeyboard />
 
   <div class="col">
-    <blockquote class="quote fade">“{quote.text}”<cite>{quote.by}</cite></blockquote>
     <Footer />
   </div>
 </Base>
