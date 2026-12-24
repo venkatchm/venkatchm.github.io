@@ -76,6 +76,8 @@ export const books = {
     { title: 'The Luck Factor', author: 'Richard Wiseman', cover: 'images/books/the-luck-factor.jpg' },
     { title: 'The Art of Statistics', author: 'David Spiegelhalter', cover: 'images/books/the-art-of-statistics.jpg' },
     { title: 'From Volga to Ganga', author: 'Rahul Sankrityayan', cover: 'images/books/from-volga-to-ganga.jpg' },
+    { title: 'Hit Refresh', author: 'Satya Nadella', cover: 'images/books/hit-refresh.jpg' },
+    { title: 'Gene Machine', author: 'Venki Ramakrishnan', cover: 'images/books/gene-machine.jpg' },
   ] as { title: string; author: string; cover: string | null }[],
 };
 
