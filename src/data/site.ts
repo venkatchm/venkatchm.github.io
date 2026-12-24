@@ -38,15 +38,18 @@ export const introShort = [
   '<mark class="hl">I\'m a <strong>Claude Certified Architect – Foundations</strong>, and my focus is building AI-powered software that\'s reliable.</mark>',
 ];
 
-// Books: placeholders until Venkat sends his list.
+// Books Venkat has read. Covers from Open Library, saved in the repo.
 export const books = {
   heading: "Books I've read",
-  lede: '[A line about what you like to read.]',
   items: [
-    { title: '[Book title]', author: '[Author]', note: '[One line on why it stayed with you.]', link: null as string | null },
-    { title: '[Book title]', author: '[Author]', note: '[One line on why it stayed with you.]', link: null as string | null },
-    { title: '[Book title]', author: '[Author]', note: '[One line on why it stayed with you.]', link: null as string | null },
-  ],
+    { title: 'When Breath Becomes Air', author: 'Paul Kalanithi', cover: 'images/books/when-breath-becomes-air.jpg' },
+    { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', cover: 'images/books/thinking-fast-and-slow.jpg' },
+    { title: 'Sapiens', author: 'Yuval Noah Harari', cover: 'images/books/sapiens.jpg' },
+    { title: 'Humankind', author: 'Rutger Bregman', cover: 'images/books/humankind.jpg' },
+    { title: "Why Fish Don't Exist", author: 'Lulu Miller', cover: null },
+    { title: 'The Long Tail', author: 'Chris Anderson', cover: 'images/books/the-long-tail.jpg' },
+    { title: 'The Luck Factor', author: 'Richard Wiseman', cover: 'images/books/the-luck-factor.jpg' },
+  ] as { title: string; author: string; cover: string | null }[],
 };
 
 export const skills = [

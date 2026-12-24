@@ -66,19 +66,18 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
 
   <div class="col">
     <section id="books" class="books">
-      <div class="sec-head">
-        <h2>{books.heading}</h2>
-        <p>{books.lede}</p>
-      </div>
-      <ol class="book-list">
+      <div class="sec-head"><h2>{books.heading}</h2></div>
+      <ul class="book-grid">
         {books.items.map((b) => (
           <li>
-            <span class="t">{b.link ? <a href={b.link}>{b.title}</a> : b.title}</span>
+            {b.cover
+              ? <img class="cover" src={url(b.cover)} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" />
+              : <div class="cover type" aria-hidden="true"><span class="ct">{b.title}</span><span class="ca">{b.author}</span></div>}
+            <span class="t">{b.title}</span>
             <span class="a">{b.author}</span>
-            <span class="n">{b.note}</span>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
     <Footer />
   </div>
