@@ -196,6 +196,7 @@ img { display: block; max-width: 100%; }
 .slide h3 { margin: 0; font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 600; }
 .slide p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--soft); }
 .slide .note { font-size: 14px; color: var(--muted); }
+.slide .credit { font-size: 12px; }
 .car-ctrl { display: flex; align-items: center; gap: 16px; }
 .car-arrow { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 20px; color: var(--ink); cursor: pointer; }
 .dots { display: flex; }

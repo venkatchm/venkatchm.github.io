@@ -142,7 +142,8 @@ export const life = {
       title: 'Racing in my twenties',
       body: ['In my twenties, I used to participate in motorcycle races. Nowadays, I mostly just watch MotoGP on TV.'],
       note: "I'm a big fan of cricket, too.",
-      photo: { src: null, label: 'Motorcycle racing photo' } as Picture,
+      credit: 'Photo: Praharsha Majeti Photography' as string | null,
+      photo: { src: 'images/racing.jpg', label: 'Motorcycle racing photo', alt: 'Venkat leaning into a corner on a Yamaha race bike, number 71' } as Picture,
     },
     {
       id: 'himalayas',

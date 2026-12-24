@@ -28,6 +28,7 @@ const total = String(n).padStart(2, '0');
             <h3>{item.title}</h3>
             {item.body.map((p) => <p>{p}</p>)}
             {item.note && <span class="note">{item.note}</span>}
+            {'credit' in item && item.credit && <span class="note credit">{item.credit}</span>}
           </div>
         ))}
       </div>
