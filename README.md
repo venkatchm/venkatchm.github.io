@@ -30,8 +30,8 @@ Needs Node 22 or newer.
 
 Anything in `[square brackets]` is a placeholder, and grey boxes are photo slots.
 
-- App screens for Funnel, Experian, Fi Money and EveryParent
-- Your role, years and App Store link for each app
+- App screens for Funnel and EveryParent
+- Years for each app, your role on EveryParent, App Store links for Fi Money and EveryParent
 - Screens for ifp-nano and CreditAssistant, and links for all three AI projects
 - Off the keyboard photos: racing, Umling La, a bird, a temple/cave/old script
 - X and email (`links` in `site.ts`)

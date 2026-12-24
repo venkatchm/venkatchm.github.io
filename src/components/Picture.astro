@@ -5,6 +5,10 @@ import type { Picture as Pic } from '../data/site';
 interface Props { pic: Pic; contain?: boolean; class?: string }
 const { pic, contain = false, class: cls = '' } = Astro.props;
 ---
-{pic.src
+{pic.src && pic.screens?.length
+  ? <div class:list={['cycle', `cycle-${pic.screens.length + 1}`, cls]} role="img" aria-label={pic.alt ?? pic.label}>
+      {[pic.src, ...pic.screens].map((s) => <img class:list={['pic', { contain }]} src={url(s)} alt="" loading="lazy" />)}
+    </div>
+  : pic.src
   ? <img class:list={['pic', { contain }, cls]} src={url(pic.src)} alt={pic.alt ?? pic.label} loading="lazy" />
   : <div class:list={['ph', cls]} role="img" aria-label={`Placeholder: ${pic.label}`}>{pic.label}</div>}

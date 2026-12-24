@@ -3,7 +3,8 @@
 // For a picture, put the file in public/images/ and set `src: 'images/name.jpg'`.
 // While `src` is null, the site shows a grey box with the label.
 
-export type Picture = { src: string | null; label: string; alt?: string };
+// `screens` (optional) is a list of extra images that the phone cycles through.
+export type Picture = { src: string | null; label: string; alt?: string; screens?: string[] };
 
 export const site = {
   name: 'Venkat',
@@ -52,18 +53,29 @@ export const apps = {
     {
       category: 'Finance',
       name: 'Experian',
-      body: ["Experian's consumer app: free credit reports and FICO Scores, credit monitoring, and card and loan offers matched to your profile."],
-      meta: '[Your role] · [Years]',
+      body: [
+        "Experian's consumer app: free credit reports and FICO Scores, credit monitoring, and card and loan offers matched to your profile.",
+        'I built the chatbot feature, EVA, where users can ask questions like "My credit score" or "How to improve my score". I also helped the team migrate from Combine to modern Swift concurrency.',
+      ],
+      meta: 'EVA chatbot · Combine to Swift concurrency · [Years]',
       link: 'https://apps.apple.com/us/app/experian-credit-score-more/id1087101090' as string | null,
-      screen: { src: 'images/experian.jpg', label: 'Experian screen', alt: 'Chat with EVA, the Experian Virtual Assistant, in the Experian app' } as Picture,
+      screen: { src: 'images/experian.jpg', label: 'Experian screen', alt: 'Chat with EVA, the Experian Virtual Assistant, showing a credit score' } as Picture,
     },
     {
       category: 'Finance · India',
       name: 'Fi Money',
-      body: ['A digital savings account in an app: track your spending, pay over UPI, invest in mutual funds, and set rules that save for you.'],
-      meta: '[Your role] · [Years]',
+      body: [
+        'A digital savings account in an app: track your spending, pay over UPI, invest in mutual funds, and set rules that save for you.',
+        'I was one of the core members who built Fi from the ground up. I mainly redesigned the whole home page, built the entire FIT feature and delivered it in under two weeks, and worked on features like mutual fund flows and quick links.',
+      ],
+      meta: 'Core team · Home page redesign · FIT rules · [Years]',
       link: null as string | null, // [App Store URL]
-      screen: { src: null, label: 'Fi Money screen' } as Picture,
+      screen: {
+        src: 'images/fi-rules.jpg',
+        label: 'Fi Money screen',
+        alt: 'Fi Money screens: setting up a rule, a recurring payment, and personalised shortcuts',
+        screens: ['images/fi-recurring.jpg', 'images/fi-shortcuts.jpg'],
+      } as Picture,
     },
     {
       category: 'Parenting',
