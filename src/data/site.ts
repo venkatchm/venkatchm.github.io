@@ -28,7 +28,7 @@ export const intro = [
   "I'm a software engineer and technical lead. For 13+ years I've built software that people use every day: on phones, on the web, on the backend, and now with AI.",
   "I started in iOS, and it's still home. I've built and contributed to 25+ <a href=\"#apps\">apps</a> in Swift, Objective-C, UIKit and SwiftUI, for clients around the globe, on teams as small as two developers and as large as twenty. Early on I made a few indie apps of my own. One of them, Funnel, showed up on a slide at WWDC 2018, and I was there in person to see it.",
   'Over time my work spread across the stack: Kotlin Multiplatform, Android and React Native on mobile, React and Next.js on the web, Python and Node.js on the backend, and the cloud underneath it all. Along the way I moved into designing app architectures, improving how teams build, leading teams and mentoring developers.',
-  'These days most of my time goes into Generative AI: LLM apps, inference, RAG, <a href="#ai">agents</a>, evals, post-training, reinforcement learning environments, and the cloud infrastructure that runs them. I\'m a Claude Certified Architect – Foundations, and my focus is building AI-powered software that\'s reliable.',
+  'These days most of my time goes into Generative AI: LLM apps, inference, RAG, <a href="#ai">agents</a>, evals, post-training, reinforcement learning environments, and the cloud infrastructure that runs them. <mark class="hl">I\'m a <strong>Claude Certified Architect – Foundations</strong>, and my focus is building AI-powered software that\'s reliable.</mark>',
   'I enjoy working across the stack, trying new things, and turning hard engineering problems into practical systems that scale. I learn by building, and I write down what I find.',
 ];
 
