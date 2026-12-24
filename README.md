@@ -1,17 +1,17 @@
-# personal-site
+# venkatchm.github.io
 
 Venkat's personal website, built from the "Notebook" design: a calm reading
 column with writing first, a pinned phone for iOS apps, a pinned laptop for AI
 work, and an "Off the keyboard" carousel.
 
 Built with [Astro](https://astro.build) and MDX. Published on GitHub Pages at
-https://venkatchm.github.io/personal-site/ on every push to `main`.
+https://venkatchm.github.io/ on every push to `main`.
 
 ## Run it locally
 
 ```sh
 npm install
-npm run dev        # http://localhost:4321/personal-site/
+npm run dev        # http://localhost:4321/
 npm run build      # static site in dist/
 npm run preview    # serve the built site
 ```
@@ -49,5 +49,5 @@ ask their system for reduced motion get a simple fade instead.
 
 ## Moving to your own domain later
 
-In `astro.config.mjs`, set `site` to the domain and remove `base`, then add the
-domain under Settings → Pages.
+In `astro.config.mjs`, set `site` to the domain, then add the domain under
+Settings → Pages.
