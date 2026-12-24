@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { resume } from '../data/site';
+import { url } from '../lib/url';
+---
+<Base title="Resume" description={resume.title}>
+  <div class="col">
+    <Nav />
+    <section class="rs">
+      <div class="rs-head">
+        <div class="page-head">
+          <h1>Resume</h1>
+          <p class="rs-sub">{resume.title} · {resume.location}</p>
+        </div>
+        <a class="rs-dl" href={url(resume.pdf)} download>Download PDF ↓</a>
+      </div>
+      <p class="rs-sum">{resume.summary}</p>
+
+      <h2 class="pj-h">Experience</h2>
+      <ol class="rs-exp">
+        {resume.experience.map((e) => (
+          <li>
+            <div class="rs-when">{e.when}<br />{e.where}</div>
+            <div>
+              <h3>{e.org}</h3>
+              <p class="rs-role">{e.role}</p>
+              <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h2 class="pj-h">Key achievements</h2>
+      <ul class="rs-plain">{resume.achievements.map((a) => <li><strong>{a.name}:</strong> {a.note}</li>)}</ul>
+
+      <h2 class="pj-h">Apps</h2>
+      <ul class="rs-plain">{resume.projects.map((p) => <li><a href={p.href}>{p.name} ↗</a> <span class="rs-muted">{p.when}</span> · {p.note}</li>)}</ul>
+
+      <h2 class="pj-h">Education</h2>
+      <ul class="rs-plain">{resume.education.map((e) => <li><strong>{e.name}</strong><br /><span class="rs-muted">{e.org} · {e.when}</span></li>)}</ul>
+
+      <h2 class="pj-h">Skills</h2>
+      <ul class="rs-tags">{resume.skills.map((k) => <li>{k}</li>)}</ul>
+
+      <h2 class="pj-h">Languages</h2>
+      <p class="rs-muted rs-lang">{resume.languages.join(' · ')}</p>
+    </section>
+    <Footer />
+  </div>
+</Base>

@@ -325,3 +325,71 @@ export const projects = {
     },
   ] as { name: string; repos: { name: string; year: string; lang?: string; desc?: string }[] }[],
 };
+
+// Resume page, from Venkat's resume PDF (Dec 2). The PDF itself is the download.
+export const resume = {
+  pdf: 'resume/Venkatachalam_Perumal_Resume.pdf',
+  title: 'Technical Lead, iOS Development · Machine Learning and Gen AI',
+  location: 'Chennai, India',
+  summary:
+    'iOS Technical Lead with 13+ years of experience delivering 25+ apps using Swift, Objective-C, UIKit and SwiftUI. Skilled in scalable architectures, structured concurrency and modern design patterns, with proven leadership in mentoring teams and driving tech adoption. Currently pursuing an Advanced Certificate Programme in Machine Learning, Gen AI and LLMs for Business Applications from IITM Pravartak, to bring AI into mobile products.',
+  experience: [
+    {
+      role: 'Experian Consultant',
+      org: 'Grid Dynamics · Mutual Mobile',
+      when: 'Nov 2024 – Present',
+      where: 'Remote',
+      points: [
+        "Leading development of Experian's chat module, including the migration from Combine to structured concurrency.",
+        'Designing and implementing core features with a focus on scalability and maintainability.',
+        'Performing detailed code reviews to keep quality high and in line with best practices.',
+        'Driving automation best practices in unit testing and CI/CD.',
+        'Working with stakeholders to align technical solutions with business goals.',
+        'Improving performance and responsiveness by optimising concurrency and UI frameworks.',
+        'Building reusable components and practices for scaling across modules.',
+      ],
+    },
+    {
+      role: 'Associate → Software Engineer → Senior Software Engineer → Epifi Consultant → Technical Lead',
+      org: 'Mutual Mobile',
+      when: 'Aug 2014 – Nov 2024',
+      where: 'Remote',
+      points: [
+        'Led the full iOS app lifecycle, from requirements to deployment, delivering on time and with quality.',
+        'Designed scalable architectures (MVVM, VIPER, Redux) for complex enterprise apps.',
+        'Mentored iOS engineers and drove adoption of SwiftUI, Combine, structured concurrency and modern practices.',
+        'Worked with QA, design, Android and product teams across geographies to streamline delivery.',
+        'Led performance audits, optimisations and security improvements.',
+        'Ran regular code reviews and enforced coding standards.',
+        'Partnered with clients to turn business needs into technical solutions, estimates and architecture.',
+        'Managed large iOS teams of up to 25 people.',
+      ],
+    },
+    {
+      role: 'App Developer',
+      org: 'BNB Infotech',
+      when: 'Mar 2013 – Jul 2014',
+      where: 'Chennai, India',
+      points: ['Designed and built iOS apps from scratch to production.', 'Handled bug fixes, performance tuning and App Store submissions.'],
+    },
+  ],
+  achievements: [
+    { name: 'WWDC recognition', note: "SMS filter app featured in Apple's WWDC presentation for innovative Core ML use (2018)." },
+    { name: 'Industry award', note: "Runner-up in the Government of India's Open Data Challenge (2014)." },
+    { name: 'App performance', note: 'Led the migration from Combine to structured concurrency, improving performance and maintainability.' },
+    { name: 'Team enablement', note: 'Guided teams in adopting modern iOS patterns, reducing development time by 20%.' },
+  ],
+  projects: [
+    { name: 'Experian', when: '2024 – Present', note: 'Chat module lead developer', href: 'https://apps.apple.com/us/app/experian/id1087101090' },
+    { name: 'Fi Money', when: '2021 – 2023', note: 'Core banking app features, optimisation', href: 'https://apps.apple.com/in/app/fi-money-save-invest-smart/id1531564767' },
+    { name: 'Skyguard', when: '2018 – 2021', note: 'Safety and security mobile solution', href: 'https://apps.apple.com/us/app/skyguard/id1434567346' },
+    { name: 'EveryParent', when: '2016 – 2018', note: 'Parenting resource platform', href: 'https://apps.apple.com/us/app/everyparent/id1230602242' },
+  ],
+  education: [
+    { name: 'Advanced Certificate Programme in Machine Learning, Gen AI and LLMs for Business Applications', org: 'IITM Pravartak', when: '2025 – Present' },
+    { name: 'PG Diploma in System Software Development', org: 'Centre for Development of Advanced Computing (C-DAC)', when: '2012 – 2013' },
+    { name: 'Bachelor of Engineering, EEE', org: 'Rajalakshmi Engineering College', when: '2011' },
+  ],
+  skills: ['Swift', 'Objective-C', 'SwiftUI', 'UIKit', 'macOS', 'RxSwift', 'Combine', 'Structured Concurrency', 'MVVM', 'Redux', 'VIPER', 'Core Data', 'Core ML', 'GitHub Actions', 'Xcode Cloud', 'Jira', 'CI/CD', 'Solution Architecture', 'App Store Deployment', 'Unit Testing', 'Automation Testing'],
+  languages: ['English (proficient)', 'Tamil (native)'],
+};
