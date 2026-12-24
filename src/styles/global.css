@@ -80,9 +80,6 @@ img { display: block; max-width: 100%; }
 .intro h1 { margin: 0; font-size: 56px; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
 .intro p { margin: 0; font-size: 20px; line-height: 1.6; color: var(--text-2); }
 .intro p a { color: var(--accent); }
-.start { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; padding-top: 4px; }
-.start span { color: var(--muted); }
-.start a { color: var(--accent); }
 @media (max-width: 600px) { .intro h1 { font-size: 42px; } .intro p { font-size: 18px; } }
 .skills { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
 .skills summary { cursor: pointer; font-weight: 600; color: var(--ink); }
@@ -110,9 +107,9 @@ img { display: block; max-width: 100%; }
 
 /* Pinned showcases (apps + AI): the device and the text sit side by side and
    stay pinned while you scroll; each step swaps the screen and the text together. */
-.apps { margin-top: 120px; }
+.apps { margin-top: 24px; }
 /* Full-width band, like the AI section, so the colour runs edge to edge. */
-.apps-panel { background: var(--panel); padding: 72px 24px; }
+.apps-panel { background: var(--panel); padding: 48px 24px; }
 
 .scrolly { position: relative; }
 .scrolly-pin { max-width: 1112px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; padding: 96px 0 80px; }
@@ -129,7 +126,7 @@ img { display: block; max-width: 100%; }
 
 /* With JavaScript on a wide screen: pin it and step through. */
 @media (min-width: 821px) {
-  .js .scrolly { height: calc(var(--n) * 65vh + var(--pin-h, 100vh)); }
+  .js .scrolly { height: calc(var(--n) * 50vh + var(--pin-h, 100vh)); }
   .js .scrolly-pin { position: sticky; top: max(0px, calc((100vh - var(--pin-h, 100vh)) / 2)); padding: 0; justify-content: center; gap: clamp(20px, 4vh, 40px); }
   .js .scrolly-row { flex-wrap: nowrap; }
   .js .scrolly-pin .phone { width: min(280px, calc((100vh - 260px) * 9 / 19.5 + 18px)); }
@@ -171,7 +168,7 @@ img { display: block; max-width: 100%; }
 .layer { position: absolute; inset: 0; }
 .phone .ph { background: #2F3438; color: #C9CDD2; }
 
-.ai { background: var(--ai-bg); border-block: 1px solid var(--ai-edge); color: #F2F3F5; padding: 72px 24px 72px; }
+.ai { background: var(--ai-bg); border-block: 1px solid var(--ai-edge); color: #F2F3F5; padding: 48px 24px; }
 .ai .wrap { max-width: 1112px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
 .ai .sec-head p, .ai .step p { color: #B5BAC2; }
 .ai .step .k, .ai .step .go { color: #7FD6C8; }
@@ -185,7 +182,7 @@ img { display: block; max-width: 100%; }
 .term[data-on] .ln, .term.on .ln { opacity: 1; transform: none; }
 .term .ln:nth-child(2) { transition-delay: .15s; } .term .ln:nth-child(3) { transition-delay: .3s; }
 .term .ln:nth-child(4) { transition-delay: .45s; } .term .ln:nth-child(5) { transition-delay: .6s; }
-.all-projects { align-self: center; color: #7FD6C8; font-weight: 600; font-size: 16px; text-decoration: none; padding: 10px 20px; border: 1px solid #3A3F46; border-radius: 999px; }
+.all-projects { align-self: flex-start; color: #7FD6C8; font-weight: 600; font-size: 15px; text-decoration: none; padding: 8px 16px; border: 1px solid #3A3F46; border-radius: 999px; }
 .all-projects:hover { border-color: #7FD6C8; }
 @media (max-width: 600px) { .term { font-size: 11px; padding: 14px; gap: 6px; } .step h3 { font-size: 32px; } }
 

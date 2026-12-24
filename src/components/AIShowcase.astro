@@ -26,6 +26,7 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
         <div class="sec-head">
           <h2>{ai.heading}</h2>
           <p>{ai.lede}</p>
+          <a class="all-projects" href={url('projects/')}>More AI projects, and all my other projects →</a>
         </div>
         <div class="scrolly-row">
         <div class="scrolly-device wide">
@@ -64,6 +65,5 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
         </div>
       </div>
     </div>
-    <a class="all-projects" href={url('projects/')}>See all my projects →</a>
   </div>
 </section>
