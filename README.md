@@ -35,7 +35,7 @@ Anything in `[square brackets]` is a placeholder, and grey boxes are photo slots
 - Funnel icon
 - Screens for ifp-nano and CreditAssistant, and links for all three AI projects
 - Off the keyboard photos: racing, Umling La, a bird, a temple/cave/old script
-- LinkedIn, X and email (`links` in `site.ts`)
+- X and email (`links` in `site.ts`)
 - Quote and who said it
 - "Reading list" link in Start here
 - Newsletter (the form isn't connected to anything yet)
