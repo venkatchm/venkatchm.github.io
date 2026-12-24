@@ -81,6 +81,7 @@ export const books = {
     { title: 'The Long Tail', author: 'Chris Anderson', cover: 'images/books/the-long-tail.jpg' },
     { title: 'The Luck Factor', author: 'Richard Wiseman', cover: 'images/books/the-luck-factor.jpg' },
     { title: 'The Art of Statistics', author: 'David Spiegelhalter', cover: 'images/books/the-art-of-statistics.jpg' },
+    { title: 'From Volga to Ganga', author: 'Rahul Sankrityayan', cover: 'images/books/from-volga-to-ganga.jpg' },
   ] as { title: string; author: string; cover: string | null }[],
 };
 
