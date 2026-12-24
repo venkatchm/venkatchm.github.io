@@ -71,7 +71,7 @@ export const books = {
     { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', cover: 'images/books/thinking-fast-and-slow.jpg' },
     { title: 'Sapiens', author: 'Yuval Noah Harari', cover: 'images/books/sapiens.jpg' },
     { title: 'Humankind', author: 'Rutger Bregman', cover: 'images/books/humankind.jpg' },
-    { title: "Why Fish Don't Exist", author: 'Lulu Miller', cover: null },
+    { title: "Why Fish Don't Exist", author: 'Lulu Miller', cover: 'images/books/why-fish-dont-exist.jpg' },
     { title: 'The Long Tail', author: 'Chris Anderson', cover: 'images/books/the-long-tail.jpg' },
     { title: 'The Luck Factor', author: 'Richard Wiseman', cover: 'images/books/the-luck-factor.jpg' },
     { title: 'The Art of Statistics', author: 'David Spiegelhalter', cover: 'images/books/the-art-of-statistics.jpg' },
