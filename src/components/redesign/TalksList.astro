@@ -1,0 +1,22 @@
+---
+// Redesign: one photo, then a quiet list of talks (event on the left, title and links on the right).
+import Picture from '../Picture.astro';
+import { talks } from '../../data/site';
+import { url } from '../../lib/url';
+---
+<section id="talks" class="t2">
+  <div class="sec-head"><h2>{talks.heading}</h2></div>
+  <figure class="t2-photo"><Picture pic={talks.photo} /></figure>
+  <ul class="t2-list">
+    {talks.items.map((t) => (
+      <li>
+        <span class="t2-meta">{[t.event, t.date].filter(Boolean).join(' · ')}</span>
+        <div class="t2-main">
+          <h3>{t.title}</h3>
+          {t.blurb && <p>{t.blurb}</p>}
+          {t.links.length > 0 && <div class="t2-links">{t.links.map((l) => <a href={l.internal ? url(l.href) : l.href}>{l.text} ↗</a>)}</div>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -41,22 +41,16 @@ export const introShort = [
 // Talks Venkat has given. Decks get added as he sends them.
 export const talks = {
   heading: 'Talks',
+  // One photo of Venkat speaking, shown under the heading (not tied to one talk).
+  photo: { src: 'images/talk-1.jpg', label: 'Talk photo', alt: 'Venkat giving a talk to a seated audience' } as Picture,
   items: [
-    {
-      title: '[Talk title]',
-      event: '[Event]',
-      date: '[Date]',
-      photo: { src: 'images/talk-1.jpg', label: 'Talk photo', alt: 'Venkat speaking to a seated audience, with a slide that says Scan to follow along', screens: ['images/talk-2.jpg'] } as Picture | null,
-      blurb: null as string | null,
-      links: [] as { text: string; href: string; internal?: boolean }[],
-    },
     {
       title: 'Bayesian Reasoning: How to be less wrong',
       event: 'Internal talk, Grid Dynamics',
       date: null as string | null,
       blurb: 'From a plane lost in the Atlantic to spam filters and few-shot prompting: how evidence should update what you believe.',
       photo: { src: 'images/talk-bayes.jpg', label: 'Title slide', alt: 'Title slide: Bayesian Reasoning, How to be less wrong' } as Picture | null,
-      links: [{ text: 'View slides', href: 'https://github.com/venkatchm/talks/blob/main/bayesian-reasoning/bayesian-reasoning.pdf' }],
+      links: [{ text: 'View slides', href: 'https://github.com/venkatchm/talks/blob/main/bayesian-reasoning/bayesian-reasoning.pdf' }] as { text: string; href: string; internal?: boolean }[],
     },
     {
       title: 'SwiftUI',

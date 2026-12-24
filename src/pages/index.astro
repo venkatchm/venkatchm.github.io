@@ -68,6 +68,7 @@ const fmt = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { day: 'numeric', m
   <div class="col">
     <section id="talks" class="talks">
       <div class="sec-head"><h2>{talks.heading}</h2></div>
+      <div class="talk-hero"><Picture pic={talks.photo} /></div>
       <ul class="talk-list">
         {talks.items.map((t) => (
           <li>

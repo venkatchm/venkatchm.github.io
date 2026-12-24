@@ -329,3 +329,50 @@ img { display: block; max-width: 100%; }
 .talk-body h3 { margin: 0; font: 600 24px/1.25 var(--serif); }
 .talk-body .go { color: var(--accent); font-weight: 600; font-size: 15px; text-decoration: none; }
 .talk-body .blurb { margin: 2px 0 4px; font: 17px/1.5 var(--serif); color: var(--text-3); }
+.talk-hero { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.talk-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Redesign preview: Talks, Books, Off the keyboard */
+.preview-note { margin: 0 0 8px; padding: 10px 14px; border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 14px; }
+
+.t2 { padding: 96px 0 0; display: flex; flex-direction: column; gap: 28px; }
+.t2 .sec-head { max-width: none; }
+.t2-photo { margin: 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.t2-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t2-list { list-style: none; margin: 0; padding: 0; }
+.t2-list li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.t2-list li:last-child { border-bottom: 1px solid var(--line); }
+.t2-meta { font-size: 14px; line-height: 1.5; color: var(--muted); padding-top: 4px; }
+.t2-main { display: flex; flex-direction: column; gap: 6px; }
+.t2-main h3 { margin: 0; font: 600 22px/1.3 var(--serif); }
+.t2-main p { margin: 0; font: 17px/1.55 var(--serif); color: var(--text-3); }
+.t2-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 2px; }
+.t2-links a { color: var(--accent); font-weight: 600; font-size: 15px; text-decoration: none; }
+@media (max-width: 600px) { .t2-list li { grid-template-columns: 1fr; } .t2-meta { padding-top: 0; } }
+
+.b2 { padding: 96px 0 0; display: flex; flex-direction: column; gap: 24px; }
+.b2 .sec-head { max-width: none; }
+.b2-shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 28px 20px; }
+.b2-shelf li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.b2-cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; box-shadow: 0 6px 14px var(--shadow), 0 0 0 1px var(--line); margin-bottom: 10px; background: var(--panel); display: block; }
+.b2-cover.type { display: flex; align-items: flex-start; padding: 12px 10px; box-sizing: border-box; background: var(--accent); color: var(--on-accent); font: 600 15px/1.2 var(--serif); }
+.b2-t { font: 600 15px/1.3 var(--serif); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.b2-a { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.l2 { max-width: 1160px; margin: 0 auto; padding: 120px 24px 0; display: flex; flex-direction: column; gap: 40px; }
+.l2-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 28px; }
+.l2-card { grid-column: span 2; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
+.l2-card.wide { grid-column: span 3; }
+.l2-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.l2-photo > img, .l2-photo .cycle { position: absolute; inset: 0; width: 100%; height: 100%; }
+.l2-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.l2-card:hover .l2-photo img { transform: scale(1.03); }
+.l2-card:not(:hover) .cycle img { animation: none; opacity: 0; }
+.l2-card:not(:hover) .cycle img:first-child { opacity: 1; }
+.l2-text { display: flex; flex-direction: column; gap: 8px; }
+.l2-tag { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 600; }
+.l2-text h3 { margin: 0; font: 600 26px/1.2 var(--serif); }
+.l2-text p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--soft); }
+.l2-note { font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) { .l2-card, .l2-card.wide { grid-column: span 3; } }
+@media (max-width: 600px) { .l2-grid { grid-template-columns: 1fr; } .l2-card, .l2-card.wide { grid-column: auto; } }

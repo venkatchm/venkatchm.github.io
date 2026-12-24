@@ -1,0 +1,19 @@
+---
+// Redesign: a compact shelf of small covers, title and author under each.
+import { books } from '../../data/site';
+import { url } from '../../lib/url';
+---
+<section id="books" class="b2">
+  <div class="sec-head"><h2>{books.heading}</h2></div>
+  <ul class="b2-shelf">
+    {books.items.map((b) => (
+      <li>
+        {b.cover
+          ? <img class="b2-cover" src={url(b.cover)} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" />
+          : <div class="b2-cover type" aria-hidden="true"><span>{b.title}</span></div>}
+        <span class="b2-t">{b.title}</span>
+        <span class="b2-a">{b.author}</span>
+      </li>
+    ))}
+  </ul>
+</section>
