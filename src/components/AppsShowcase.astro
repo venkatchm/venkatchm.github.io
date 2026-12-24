@@ -18,7 +18,7 @@ const total = String(apps.items.length).padStart(2, '0');
         <div class="phone-screen">
           {[...apps.items].reverse().map((app, r) => {
             const i = n - 1 - r;
-            return <div class:list={['layer', { [`sw a${i + 1}`]: i < n - 1 }]}><Picture pic={app.screen} contain /></div>;
+            return <div class:list={['layer', { [`sw a${i + 1}`]: i < n - 1 }]}><Picture pic={app.screen} /></div>;
           })}
         </div>
         <div class="phone-cam" aria-hidden="true"></div>
