@@ -80,6 +80,7 @@ export const books = {
     { title: "Why Fish Don't Exist", author: 'Lulu Miller', cover: null },
     { title: 'The Long Tail', author: 'Chris Anderson', cover: 'images/books/the-long-tail.jpg' },
     { title: 'The Luck Factor', author: 'Richard Wiseman', cover: 'images/books/the-luck-factor.jpg' },
+    { title: 'The Art of Statistics', author: 'David Spiegelhalter', cover: 'images/books/the-art-of-statistics.jpg' },
   ] as { title: string; author: string; cover: string | null }[],
 };
 
