@@ -54,8 +54,8 @@ export const apps = {
       name: 'Experian',
       body: ["Experian's consumer app: free credit reports and FICO Scores, credit monitoring, and card and loan offers matched to your profile."],
       meta: '[Your role] · [Years]',
-      link: null as string | null, // [App Store URL]
-      screen: { src: null, label: 'Experian screen' } as Picture,
+      link: 'https://apps.apple.com/us/app/experian-credit-score-more/id1087101090' as string | null,
+      screen: { src: 'images/experian.jpg', label: 'Experian screen', alt: 'Chat with EVA, the Experian Virtual Assistant, in the Experian app' } as Picture,
     },
     {
       category: 'Finance · India',
