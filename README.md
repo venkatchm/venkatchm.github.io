@@ -33,7 +33,7 @@ Anything in `[square brackets]` is a placeholder, and grey boxes are photo slots
 - App screens for Funnel and EveryParent; your role on EveryParent
 - Years for each app, App Store link for Fi Money
 - Screens for ifp-nano and CreditAssistant, and links for all three AI projects
-- Off the keyboard photos: Umling La, a bird, a temple/cave/old script
+- Off the keyboard photo: a bird
 - X and email (`links` in `site.ts`)
 - Quote and who said it
 - "Reading list" link in Start here

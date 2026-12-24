@@ -155,7 +155,7 @@ export const life = {
         "I like the Himalayas. Once a year or at least once every two years, I go there for trekking or motorcycle riding. In October 2023, I completed the Umling La Pass, the world's highest motorable road, 19,000 feet above sea level.",
       ],
       note: 'October 2023',
-      photo: { src: null, label: 'Umling La photo' } as Picture,
+      photo: { src: 'images/umling-la.jpg', label: 'Umling La photo', alt: 'Venkat beside the Umling La sign, the highest motorable pass in the world at 19,024 ft', screens: ['images/umling-la-2.jpg'] } as Picture,
     },
     {
       id: 'birds',
@@ -178,7 +178,7 @@ export const life = {
         'Recently, I travelled to one of the lesser-known hills in Odisha, in search of a 1,000-year-old king\'s emblem.',
       ],
       note: null as string | null,
-      photo: { src: null, label: 'Temple, cave or old script' } as Picture,
+      photo: { src: 'images/history-cave.jpg', label: 'Temple, cave or old script', alt: 'Venkat at a rock-cut cave entrance, with an old emblem on the rock traced in red' } as Picture,
     },
   ],
 };
