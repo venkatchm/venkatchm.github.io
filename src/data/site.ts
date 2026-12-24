@@ -35,7 +35,7 @@ export const intro = [
 // The short bio, built only from sentences in the long one.
 export const introShort = [
   "I'm a software engineer and technical lead. For 13+ years I've built software that people use every day, starting with 25+ iOS <a href=\"#apps\">apps</a> and now with <a href=\"#ai\">AI</a>.",
-  '<mark class="hl">I\'m a <strong>Claude Certified Architect – Foundations</strong>, and my focus is building AI-powered software that\'s reliable.</mark>',
+  "On the AI side, I work with LLMs, inference, reinforcement learning and AI infrastructure, from post-training small models to building agents that know when to say they don't know.",
 ];
 
 // Talks Venkat has given. Decks get added as he sends them.
