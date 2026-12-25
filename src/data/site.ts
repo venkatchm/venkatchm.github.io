@@ -45,8 +45,16 @@ export const talks = {
   photo: { src: 'images/talk-1.jpg', label: 'Talk photo', alt: 'Venkat giving a talk to a seated audience' } as Picture,
   items: [
     {
+      title: 'Winter is coming. So are the birds.',
+      event: null as string | null,
+      date: null as string | null,
+      blurb: "How to recognise a bird by its outline, posture and size, and the residents and winter visitors you can find at Chennai's Pallikaranai marsh.",
+      photo: null as Picture | null,
+      links: [{ text: 'View slides', href: 'https://github.com/venkatchm/talks/blob/main/birds-of-pallikaranai/birds-of-pallikaranai.pdf' }] as { text: string; href: string; internal?: boolean }[],
+    },
+    {
       title: 'Bayesian Reasoning: How to be less wrong',
-      event: 'Internal talk, Grid Dynamics',
+      event: 'Internal talk, Grid Dynamics' as string | null,
       date: null as string | null,
       blurb: 'From a plane lost in the Atlantic to spam filters and few-shot prompting: how evidence should update what you believe.',
       photo: { src: 'images/talk-bayes.jpg', label: 'Title slide', alt: 'Title slide: Bayesian Reasoning, How to be less wrong' } as Picture | null,
