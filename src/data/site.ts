@@ -46,7 +46,7 @@ export const talks = {
   items: [
     {
       title: 'Winter is coming. So are the birds.',
-      event: null as string | null,
+      event: 'Internal talk, Grid Dynamics' as string | null,
       date: null as string | null,
       blurb: "How to recognise a bird by its outline, posture and size, and the residents and winter visitors you can find at Chennai's Pallikaranai marsh.",
       photo: null as Picture | null,
