@@ -169,7 +169,7 @@ img { display: block; max-width: 100%; }
 .phone .ph { background: #2F3438; color: #C9CDD2; }
 
 .ai { background: var(--ai-bg); border-block: 1px solid var(--ai-edge); color: #F2F3F5; padding: 48px 24px; }
-.ai .wrap { max-width: 1112px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.ai .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
 .ai .sec-head p, .ai .step p { color: #B5BAC2; }
 .ai .step .k, .ai .step .go { color: #7FD6C8; }
 .laptop { width: 88%; aspect-ratio: 16 / 10; background: #050607; border: 12px solid #24282E; border-bottom-width: 18px; border-radius: 20px 20px 4px 4px; position: relative; overflow: hidden; }
@@ -281,6 +281,10 @@ img { display: block; max-width: 100%; }
 .term { white-space: pre; }
 .art { background: #0B0D10; display: flex; align-items: center; justify-content: center; }
 .art svg { width: 100%; height: 100%; }
+.art .vid { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.ai .scrolly-pin { max-width: 1280px; }
+.ai .scrolly-device.wide { flex: 1 1 680px; max-width: 800px; }
+.ai .scrolly-device.wide .laptop { width: 92%; }
 .go-row { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .intro mark.hl { color: var(--ink); background: linear-gradient(transparent 52%, color-mix(in srgb, var(--accent) 26%, transparent) 52%); padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .intro mark.hl strong { font-weight: 600; }

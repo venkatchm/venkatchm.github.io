@@ -198,8 +198,10 @@ export const ai = {
       body: 'A Python and Taichi simulation, and an explainer film, of the Venus occultation on 14 Sep 2026, with 74 checks against published values.',
       links: [{ text: 'See the code', href: 'https://github.com/venkatchm/venus-phases-2026' }],
       venus: true,
+      // 10-second clip (130s to 140s) from the repo's film, media/venus_the_whole_story.mp4
+      video: { src: 'video/venus.mp4', poster: 'images/venus-poster.jpg', label: 'Simulation of Venus moving towards inferior conjunction, its crescent growing' },
     },
-  ] as { category: string; name: string; body: string; links: { text: string; href: string; internal?: boolean }[]; terminal?: string[]; venus?: boolean }[],
+  ] as { category: string; name: string; body: string; links: { text: string; href: string; internal?: boolean }[]; terminal?: string[]; venus?: boolean; video?: { src: string; poster: string; label: string } }[],
   chips: [
     { name: 'pi', note: 'a coding agent' },
     { name: 'Alavu', note: 'LLM cost control' },
