@@ -20,8 +20,9 @@ import { url } from '../lib/url';
         </div>
       </div>
       <div class="bio bio-short">{introShort.map((p) => <p class="serif" set:html={p} />)}</div>
-      <div class="bio bio-long">{intro.map((p) => <p class="serif" set:html={p} />)}</div>
-      <p class="serif">Off the keyboard, I'm a big fan of cricket and <a href={url('life/#racing')}>MotoGP</a>, I go to the <a href={url('life/#himalayas')}>Himalayas</a> whenever I can, I watch <a href={url('life/#birds')}>birds</a>, and I chase <a href={url('life/#history')}>South Indian history</a>.</p>
+      <div class="bio bio-long">{intro.map((p) => <p class="serif" set:html={p} />)}
+        <p class="serif">Off the keyboard, I'm a big fan of cricket and <a href={url('life/#racing')}>MotoGP</a>, I go to the <a href={url('life/#himalayas')}>Himalayas</a> whenever I can, I watch <a href={url('life/#birds')}>birds</a>, and I chase <a href={url('life/#history')}>South Indian history</a>.</p>
+      </div>
       <details class="skills">
         <summary>Key areas of expertise</summary>
         <ul>{skills.map((k) => <li>{k}</li>)}</ul>
