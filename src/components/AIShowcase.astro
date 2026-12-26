@@ -34,6 +34,8 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
             {ai.items.map((item, i) => (
               item.terminal
                 ? <div class="layer scr term" data-i={i} data-on={i === 0 ? '' : undefined}>{item.terminal.map((line) => <div class="ln">{line}</div>)}</div>
+                : item.still
+                  ? <div class="layer scr art" data-i={i} data-on={i === 0 ? '' : undefined}><img class="vid" src={url(item.still.src)} alt={item.still.alt} loading="lazy" /></div>
                 : item.video
                   ? <div class="layer scr art" data-i={i} data-on={i === 0 ? '' : undefined}><video class="vid" src={url(item.video.src)} poster={url(item.video.poster)} muted autoplay loop playsinline preload="metadata" aria-label={item.video.label}></video></div>
                   : <div class="layer scr art" data-i={i} data-on={i === 0 ? '' : undefined} set:html={venus} />
@@ -48,6 +50,8 @@ const href = (l: { href: string; internal?: boolean }) => (l.internal ? url(l.hr
                 <div class="laptop">
                   {item.terminal
                     ? <div class="layer term on">{item.terminal.map((line) => <div class="ln">{line}</div>)}</div>
+                    : item.still
+                      ? <div class="layer art"><img class="vid" src={url(item.still.src)} alt={item.still.alt} loading="lazy" /></div>
                     : item.video
                       ? <div class="layer art"><video class="vid" src={url(item.video.src)} poster={url(item.video.poster)} muted autoplay loop playsinline preload="metadata" aria-label={item.video.label}></video></div>
                       : <div class="layer art" set:html={venus} />}

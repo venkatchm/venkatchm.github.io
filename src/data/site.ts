@@ -209,7 +209,29 @@ export const ai = {
       // 10-second clip (130s to 140s) from the repo's film, media/venus_the_whole_story.mp4
       video: { src: 'video/venus.mp4', poster: 'images/venus-poster.jpg', label: 'Simulation of Venus moving towards inferior conjunction, its crescent growing' },
     },
-  ] as { category: string; name: string; body: string; links: { text: string; href: string; internal?: boolean }[]; terminal?: string[]; venus?: boolean; video?: { src: string; poster: string; label: string } }[],
+    {
+      category: 'Browser game',
+      name: 'Apex Line',
+      body: 'A motorcycle racing game for desktop and phone browsers, built with Babylon.js and TypeScript. Race up to nine rivals or ride against your own ghost, with changing weather, tyre wear and crashes.',
+      links: [
+        { text: 'Play it', href: 'https://venkatchm.github.io/bikeracing/' },
+        { text: 'See the code', href: 'https://github.com/venkatchm/bikeracing' },
+      ],
+      // 10-second clip (4.5s to 14.5s) from the repo's highlights video (release "demo").
+      video: { src: 'video/apex-line.mp4', poster: 'images/apex-line-poster.jpg', label: 'Apex Line: the start of a race, from the grid to full speed' },
+    },
+    {
+      category: 'Browser game',
+      name: 'First Light',
+      body: "A birdwatching game set at dawn in Chennai's Pallikaranai marsh. Walk the bank, raise your binoculars and photograph 40 species, then confirm them in your field journal.",
+      links: [
+        { text: 'Play it', href: 'https://venkatchm.github.io/birdwatching/' },
+        { text: 'See the code', href: 'https://github.com/venkatchm/birdwatching' },
+      ],
+      // The repo keeps its videos outside the repository, so this shows the game's own sunrise screenshot.
+      still: { src: 'images/first-light.jpg', alt: 'First Light: ducks crossing Pallikaranai marsh at sunrise' },
+    },
+  ] as { category: string; name: string; body: string; links: { text: string; href: string; internal?: boolean }[]; terminal?: string[]; venus?: boolean; video?: { src: string; poster: string; label: string }; still?: { src: string; alt: string } }[],
   chips: [
     { name: 'pi', note: 'a coding agent' },
     { name: 'Alavu', note: 'LLM cost control' },
